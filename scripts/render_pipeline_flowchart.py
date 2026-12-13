@@ -36,7 +36,7 @@ LANGUAGES = {
             ),
             (
                 "3. Ensamble & Filtro",
-                "Autocycler (4 suites, sin NECAT)\nHifiasm (-l 0) / Flye (N90)\nMinimap2 Self + DIAMOND Contigs\nFILTER_ASSEMBLY + Bandage GFA",
+                "Autocycler (12 ensambladores;\n4 suites sugeridas por dato)\nMinimap2 Self + DIAMOND Contigs\nFILTER_ASSEMBLY + Bandage GFA",
                 "#4CAF50",
             ),
             (
@@ -73,7 +73,7 @@ LANGUAGES = {
             ),
             (
                 "3. Assembly & Filter",
-                "Autocycler (4 suites, no NECAT)\nHifiasm (-l 0) / Flye (N90)\nMinimap2 Self + DIAMOND Contigs\nFILTER_ASSEMBLY + Bandage GFA",
+                "Autocycler (12 assemblers;\n4 tuned read-type suites)\nMinimap2 Self + DIAMOND Contigs\nFILTER_ASSEMBLY + Bandage GFA",
                 "#4CAF50",
             ),
             (

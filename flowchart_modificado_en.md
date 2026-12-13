@@ -56,7 +56,7 @@ flowchart TD
     subgraph Stage3 ["Stage 3: De Novo Assembly & Topological Filtering"]
         direction TB
         SEL_ASM{"params.assembler"}
-        AUTOCYCLER["FIRST_ASSEMBLY_AUTOCYCLER (default)\n(4 empirical suites, no NECAT,\ndynamic depth partitioning=25x)"]
+        AUTOCYCLER["FIRST_ASSEMBLY_AUTOCYCLER (default)\n(tuned suites by read type,\ndynamic depth partitioning=25x)"]
         HIFIASM["FIRST_ASSEMBLY_HIFIASM\n(-l 0)"]
         FLYE["FIRST_ASSEMBLY_FLYE\n(N90 overlap clamped 1-10 kb)"]
         RAW_ASM(["ch_raw_assembly\n(FASTA + GFA)"])

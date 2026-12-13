@@ -151,6 +151,7 @@ Este conjunto de bases de datos se publica en Zenodo con **versionado de DOI**:
 
 ## 5. Referencias y Créditos
 
+- **Flujo de trabajo base (`mito_nextflow`)**: Macchiaroli N., Baricalla A.A., Fernandez-Shanahan T., Ingravidi M.L., Sananez I., Arce L.F., Franchini G., Kamenetzky L. (2026). *Genome skimming reveals a multipartite mitochondrial genome in the parasitic nematode Dioctophyme renale*. BMC Genomics. DOI: [`10.1186/s12864-026-13332-3`](https://link.springer.com/article/10.1186/s12864-026-13332-3).
 - **MITOS2**: Donath A. et al. (2019). *Improved annotation of protein-coding genes boundaries in metazoan mitochondrial genomes*. Nucleic Acids Research, 47(20):10543–10552. Base estructural `refseq81m`: Zenodo `10.5281/zenodo.4284483`.
 - **DIAMOND**: Buchfink B., Reuter K., Drost H.-G. (2021). *Sensitive protein alignments at tree-of-life scale using DIAMOND*. Nature Methods, 18:366–368.
 - **NCBI RefSeq**: O'Leary N.A. et al. (2016). *Reference sequence (RefSeq) database at NCBI: current status, taxonomic expansion, and functional annotation*. Nucleic Acids Research, 44(D1):D733–D745.
