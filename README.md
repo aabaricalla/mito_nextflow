@@ -79,7 +79,7 @@
 
 ##### Recorrido 3 — Etapas 5 y 6: Rotación `trnF`, Comparación Dual, Cobertura, Genómica y Reporte
 
-![Recorrido 3: Etapas 5 y 6](docs/images/mito_metro_stage_5_6.svg)
+![Recorrido 3: Etapas 5 y 6](docs/images/mito_metro_etapa_5_6.svg)
 
 #### Diagrama Resumido del DAG (`main.nf` v1.1.0)
 
