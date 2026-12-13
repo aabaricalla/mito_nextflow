@@ -21,6 +21,14 @@ SIF_DIR="${SIF_DIR:-$PROJECT_DIR/resources/singularity}"
 SIF_CACHE_DIR="${SIF_CACHE:-$SIF_DIR}"
 MITOS_REFDIR="${MITOS_REFDIR:-$PROJECT_DIR/resources/mitos_db}"
 MITOS_REFSEQVER="${MITOS_REFSEQVER:-Metazoa_RefSeq235}"
+DIAMOND_DB_DIR="${DIAMOND_DB_DIR:-$PROJECT_DIR/resources/databases}"
+
+# URLs y checksums SHA-256 de las bases de datos en Zenodo (DOI: 10.5281/zenodo.25141160; Concept DOI: 10.5281/zenodo.25141159)
+MITOS_REFSEQ235_URL="${MITOS_REFSEQ235_URL:-https://zenodo.org/api/records/25141160/files/Metazoa_RefSeq235.tar.gz/content}"
+MITOS_REFSEQ235_SHA256="${MITOS_REFSEQ235_SHA256:-d8100b8493bb76cfad5ba718906f8ce445e5034a58a5f2bc71d7f6b8aaead725}"
+DIAMOND_DBS_URL="${DIAMOND_DBS_URL:-https://zenodo.org/api/records/25141160/files/nematoda_clade_diamond_dbs.tar.gz/content}"
+DIAMOND_DBS_SHA256="${DIAMOND_DBS_SHA256:-f4c2bdc7ff3494d3df03b626445f4923f395460b7d587fd8800148fe145e4649}"
+ZENODO_UA="mito_nextflow/1.1.0 (https://github.com/aabaricalla/mito_nextflow)"
 
 # ── Auto-detectar Singularity o Apptainer ────────────────────────────────────
 RUNNER=""
@@ -184,6 +192,45 @@ if [[ -z "${1:-}" ]]; then
 
     if [ -d "$MITOS_DB_MARKER" ]; then
         echo "[SKIP] Base de datos MITOS2 ($MITOS_REFSEQVER) ya existe en: $MITOS_DB_MARKER"
+    elif [ "$MITOS_REFSEQVER" = "Metazoa_RefSeq235" ]; then
+        if [ -n "$MITOS_REFSEQ235_URL" ]; then
+            echo "[DOWNLOAD] Descargando Metazoa_RefSeq235 desde: $MITOS_REFSEQ235_URL ..."
+            mkdir -p "$MITOS_DB_DIR"
+            tmp_tgz="$MITOS_DB_DIR/Metazoa_RefSeq235.tar.gz.$$"
+            if curl -L -f -A "$ZENODO_UA" -o "$tmp_tgz" "$MITOS_REFSEQ235_URL"; then
+                if command -v sha256sum >/dev/null 2>&1 && [ -n "$MITOS_REFSEQ235_SHA256" ]; then
+                    got_sha=$(sha256sum "$tmp_tgz" | awk '{print $1}')
+                    if [ "$got_sha" != "$MITOS_REFSEQ235_SHA256" ]; then
+                        echo "[FAIL] Checksum SHA-256 inválido para Metazoa_RefSeq235.tar.gz (esperado: $MITOS_REFSEQ235_SHA256, obtenido: $got_sha)."
+                        rm -f "$tmp_tgz"
+                        failed=$((failed + 1))
+                    else
+                        echo "[OK]   Checksum SHA-256 verificado."
+                    fi
+                fi
+                if [ -f "$tmp_tgz" ] && tar -xzf "$tmp_tgz" -C "$MITOS_DB_DIR"; then
+                    rm -f "$tmp_tgz"
+                    if [ -d "$MITOS_DB_MARKER" ]; then
+                        echo "[OK] Base de datos MITOS2 (Metazoa_RefSeq235) instalada en: $MITOS_DB_MARKER"
+                    else
+                        echo "[WARN] Archivo extraído pero no se encontró $MITOS_REFSEQVER/."
+                        failed=$((failed + 1))
+                    fi
+                elif [ -f "$tmp_tgz" ]; then
+                    rm -f "$tmp_tgz"
+                    echo "[FAIL] Error al extraer Metazoa_RefSeq235.tar.gz."
+                    failed=$((failed + 1))
+                fi
+            else
+                rm -f "$tmp_tgz"
+                echo "[FAIL] Error al descargar Metazoa_RefSeq235.tar.gz desde $MITOS_REFSEQ235_URL."
+                failed=$((failed + 1))
+            fi
+        else
+            echo "[WARN] La base MITOS2 'Metazoa_RefSeq235' no existe en '$MITOS_DB_MARKER' y MITOS_REFSEQ235_URL no está configurada."
+            echo "       Consulta docs/MITOS2_REFSEQ235_DB.md o ejecuta con MITOS_REFSEQ235_URL=<URL_ZENODO> bash bin/download_sifs.sh"
+            failed=$((failed + 1))
+        fi
     elif [ "$MITOS_REFSEQVER" = "refseq81m" ]; then
         MITOS_DB_URL="https://zenodo.org/record/4284483/files/hmm_binary.zip"
         echo "[DOWNLOAD] Descargando base de datos MITOS2 (refseq81m) desde Zenodo..."
@@ -211,6 +258,38 @@ if [[ -z "${1:-}" ]]; then
         echo "[WARN] La base MITOS2 '$MITOS_REFSEQVER' no existe en '$MITOS_DB_MARKER'."
         echo "       Instala o enlaza '$MITOS_REFSEQVER' en '$MITOS_DB_DIR' (o usa --mitos_refseqver refseq81m)."
         failed=$((failed + 1))
+    fi
+
+    # ── Descarga opcional de bases DIAMOND por clado (si DIAMOND_DBS_URL está definida y faltan) ──
+    if [ -n "$DIAMOND_DBS_URL" ] && [ ! -s "$DIAMOND_DB_DIR/nematoda_all_clades_pcgs.dmnd" ]; then
+        echo ""
+        echo "── Bases proteicas DIAMOND por clado (DIAMOND v2.1.25) ──────────────"
+        mkdir -p "$DIAMOND_DB_DIR"
+        tmp_dmnd="$DIAMOND_DB_DIR/nematoda_clade_diamond_dbs.tar.gz.$$"
+        if curl -L -f -A "$ZENODO_UA" -o "$tmp_dmnd" "$DIAMOND_DBS_URL"; then
+            if command -v sha256sum >/dev/null 2>&1 && [ -n "$DIAMOND_DBS_SHA256" ]; then
+                got_sha=$(sha256sum "$tmp_dmnd" | awk '{print $1}')
+                if [ "$got_sha" != "$DIAMOND_DBS_SHA256" ]; then
+                    echo "[FAIL] Checksum SHA-256 inválido para nematoda_clade_diamond_dbs.tar.gz."
+                    rm -f "$tmp_dmnd"
+                    failed=$((failed + 1))
+                else
+                    echo "[OK]   Checksum SHA-256 verificado."
+                fi
+            fi
+            if [ -f "$tmp_dmnd" ] && tar -xzf "$tmp_dmnd" -C "$DIAMOND_DB_DIR"; then
+                rm -f "$tmp_dmnd"
+                echo "[OK] Bases DIAMOND instaladas en: $DIAMOND_DB_DIR"
+            elif [ -f "$tmp_dmnd" ]; then
+                rm -f "$tmp_dmnd"
+                echo "[FAIL] Error al extraer nematoda_clade_diamond_dbs.tar.gz."
+                failed=$((failed + 1))
+            fi
+        else
+            rm -f "$tmp_dmnd"
+            echo "[FAIL] Error al descargar nematoda_clade_diamond_dbs.tar.gz."
+            failed=$((failed + 1))
+        fi
     fi
 fi
 

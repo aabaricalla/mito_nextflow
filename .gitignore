@@ -4,6 +4,7 @@
 work/
 results/
 tmp/
+dist/
 
 # Containers and large reference caches
 resources/singularity/

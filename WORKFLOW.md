@@ -2,6 +2,8 @@
 
 Documento canónico de arquitectura, dependencias de procesos y reglas biológicas del pipeline Nextflow DSL2 **`mito_nextflow` v1.1.0** (compatible con Nextflow `>=24.04.0` y `25.10.3+`).
 
+> **Bases de datos de referencia (`Metazoa_RefSeq235` + DIAMOND v2.1.25)**: Zenodo [`10.5281/zenodo.25141159`](https://doi.org/10.5281/zenodo.25141159) · Documentación de construcción: [docs/MITOS2_REFSEQ235_DB.md](docs/MITOS2_REFSEQ235_DB.md).
+
 ---
 
 ## 1. Vista Panorámica del Pipeline Completo
