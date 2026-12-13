@@ -2,6 +2,8 @@
 
 Documento canónico de arquitectura, dependencias de procesos y reglas biológicas del pipeline Nextflow DSL2 **`mito_nextflow` v1.1.0** (compatible con Nextflow `>=24.04.0` y `25.10.3+`).
 
+> **Artículo base y alcance**: Basado en Macchiaroli, N., Baricalla, A. A., Fernandez-Shanahan, T., Ingravidi, M. L., Sananez, I., Arce, L. F., Franchini, G., & Kamenetzky, L. (2026), *Genome skimming reveals a multipartite mitochondrial genome in the parasitic nematode Dioctophyme renale*, **BMC Genomics** ([`10.1186/s12864-026-13332-3`](https://link.springer.com/article/10.1186/s12864-026-13332-3)). Testeado en genomas mitocondriales de nematodos y diseñado para metazoos en general (otros grupos de metazoos o eucariotas serán evaluados en futuras revisiones; la lógica para plástidos de plantas debería ser similar, aunque aún no ha sido testeada).
+>
 > **Bases de datos de referencia (`Metazoa_RefSeq235` + DIAMOND v2.1.25)**: Zenodo [`10.5281/zenodo.25141159`](https://doi.org/10.5281/zenodo.25141159) · Documentación de construcción: [docs/MITOS2_REFSEQ235_DB.md](docs/MITOS2_REFSEQ235_DB.md).
 
 ---
@@ -50,7 +52,7 @@ flowchart TD
     subgraph E3 ["Etapa 3: Ensamble De Novo y Filtrado Topológico"]
         direction TB
         FD --> ASM{"params.assembler"}
-        ASM -- "autocycler (default)" --> AC["FIRST_ASSEMBLY_AUTOCYCLER\n(4 suites sin NECAT)"]
+        ASM -- "autocycler (default)" --> AC["FIRST_ASSEMBLY_AUTOCYCLER\n(suites por tipo de dato)"]
         ASM -- "hifiasm" --> HF["FIRST_ASSEMBLY_HIFIASM\n(-l 0)"]
         ASM -- "flye" --> FL["FIRST_ASSEMBLY_FLYE\n(N90 overlap 1-10 kb)"]
         DB -. "outfmt6" .-> AC
@@ -78,8 +80,8 @@ flowchart TD
         SKIPP --> P_ASM
 
         P_ASM --> ANN{"params.annotator"}
-        ANN -- "mitos / both" --> MIT["ANNOTATE_ASSEMBLY\n(MITOS2 RefSeq235)"]
-        ANN -- "mitofinder / both" --> MF["ANNOTATE_MITOFINDER\n(multi-contig)"]
+        ANN -- "mitos / both" --> MIT["ANNOTATE_ASSEMBLY\n(MITOS2 de novo multi-ref)"]
+        ANN -- "mitofinder / both" --> MF["ANNOTATE_MITOFINDER\n(basado en referencia)"]
         DREF -. "ref.gb" .-> MF
 
         MIT --> PRIM["Anotación primaria\n(rotation_annotator)"]
@@ -191,7 +193,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    R["mt_reads.fq.gz"] --> A1["FIRST_ASSEMBLY_AUTOCYCLER\n(4 suites sin NECAT)"]
+    R["mt_reads.fq.gz"] --> A1["FIRST_ASSEMBLY_AUTOCYCLER\n(suites por tipo de dato)"]
     R --> A2["FIRST_ASSEMBLY_HIFIASM (-l 0)"]
     R --> A3["FIRST_ASSEMBLY_FLYE (N90)"]
     A1 --> RAW["ch_raw_assembly"]
@@ -213,11 +215,12 @@ flowchart LR
     CH -- "count == 0" --> KE["Reusar anotación preliminar"]
 ```
 
-- **Suites empíricas de Autocycler (sin `necat`)**: con `params.autocycler_assemblers = null`, selecciona automáticamente la suite óptima según plataforma y tipo de lectura:
+- **Ensambladores en Autocycler**: el contenedor incluye 12 ensambladores (`canu`, `flye`, `hifiasm`, `ilesta`, `lja`, `metamdbg`, `miniasm`, `myloasm`, `nextdenovo`, `plassembler`, `raven`, `redbean`) seleccionables vía `--autocycler_assemblers`. Con `params.autocycler_assemblers = null`, aplica automáticamente combinaciones testeadas para acortar tiempos de trabajo según plataforma y tipo de lectura:
   - PacBio HiFi: `myloasm,flye,miniasm,raven`
   - ONT HQ (Q20+/SUP): `miniasm,hifiasm,flye,redbean`
   - ONT raw: `miniasm,raven,canu`
   - PacBio raw: `flye,raven,canu,redbean`
+- **Anotación dual complementaria**: **MITOS2** realiza anotación *de novo* basada en una base de datos de múltiples referencias (`Metazoa_RefSeq235`), mientras que **MitoFinder** realiza anotación basada en referencia (GenBank).
 - **Orden real de filtrado topológico**: `MINIMAP2_SELF_ALIGNMENT` y `DIAMOND_ALIGN_ASSEMBLY` se ejecutan **antes** de `FILTER_ASSEMBLY`, permitiendo clasificar con precisión cromosomas circulares unipartitos vs minicírculos multipartitos y generar `assembly_topology.json`. `RUN_BANDAGE_INFO` inspecciona el grafo filtrado (`filtered_assembly/bandage_info.txt`).
 - **Curación de homopolímeros guiada por BAM**: corre **después** del pulido y la anotación preliminar. Usa pileup BAM real (`--min-indel-frac`, `min_homopolymer_len = 3`, `min_read_depth = 5`), soporta genomas multipartitos y cadena negativa (base complementaria), y exporta VCFv4.2. Solo si `count > 0` dispara re-anotación (`ANNOTATE_CURATED_ASSEMBLY` y/o `ANNOTATE_MITOFINDER_CURATED`), garantizando 100% de coherencia entre anotadores.
 
@@ -280,7 +283,7 @@ flowchart LR
 | 2 | `ANALYZE_DIAMOND_HITS` | `diamond_analysis.nf` | `matplotlib` | Boxplot, UpSet y conteo PCGs por lectura |
 | 2 | `READ_STATS_FILTERED` | `read_stats.nf` | `matplotlib` | QC post-enriquecimiento mitocondrial |
 | 2 | `COMPARE_READ_STATS` | `read_stats.nf` | `matplotlib` | Comparativa pre vs post filtrado |
-| 3 | `FIRST_ASSEMBLY_AUTOCYCLER` | `assemble_autocycler.nf` | `autocycler` | Default; 4 suites sin `necat`; `depth=25` |
+| 3 | `FIRST_ASSEMBLY_AUTOCYCLER` | `assemble_autocycler.nf` | `autocycler` | Default; suites por tipo de dato; `depth=25` |
 | 3 | `FIRST_ASSEMBLY_HIFIASM` | `assemble_hifiasm.nf` | `hifiasm` | Si `assembler="hifiasm"` (`-l 0`) |
 | 3 | `FIRST_ASSEMBLY_FLYE` | `assemble_flye.nf` | `flye` | Si `assembler="flye"` (N90 `[1000,10000]`) |
 | 3 | `MINIMAP2_SELF_ALIGNMENT` | `circularize.nf` | `minimap2` | Auto-alineamiento `-P -N 50` (PAF) |
@@ -290,8 +293,8 @@ flowchart LR
 | 3 | `CIRCULARIZE_ASSEMBLY` | `circularize.nf` | `matplotlib` | Rama de auditoría de circularización |
 | 3 | `DOWNLOAD_REFERENCE_MITOGENOME` | `reference_compare.nf` | `matplotlib` | Paralelo; Clados 1–5 + **Clado C** (`KX017524.1`) |
 | 4 | `MEDAKA_POLISH` | `polishing.nf` | `medaka` | Si `polishing=true`; cascada HAC→SUP |
-| 4 | `ANNOTATE_ASSEMBLY` | `mitos.nf` | `mitos` | MITOS2 (`Metazoa_RefSeq235`), paralelo multi-contig |
-| 4 | `ANNOTATE_MITOFINDER` | `mitofinder.nf` | `mitohifi-ont` | Si `annotator` en `['mitofinder','both']` |
+| 4 | `ANNOTATE_ASSEMBLY` | `mitos.nf` | `mitos` | MITOS2 *de novo* multi-referencia (`Metazoa_RefSeq235`) |
+| 4 | `ANNOTATE_MITOFINDER` | `mitofinder.nf` | `mitohifi-ont` | MitoFinder basado en referencia (`annotator` en `['mitofinder','both']`) |
 | 4 | `MAP_DRAFT_TO_ASSEMBLY` | `homopolymer_curation.nf` | `minimap2` | Si `correct_homopolymers=true` |
 | 4 | `SAM_TO_SORTED_BAM_DRAFT` | `homopolymer_curation.nf` | `samtools` | BAM ordenado e indexado del borrador |
 | 4 | `CORRECT_HOMOPOLYMER_FRAMESHIFTS` | `homopolymer_curation.nf` | `medaka` | Pileup BAM real (`pysam`), multipartito, VCFv4.2 |

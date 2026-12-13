@@ -91,7 +91,7 @@ mito_nextflow/
 * **Propósito**: Evaluar comparativamente combinaciones de ensambladores (*suites*) en Autocycler para datos PacBio HiFi (`myloasm + flye` vs suite completa con `miniasm`, `raven`, `hifiasm`).
 * **Entradas**: FASTQ de lecturas HiFi de *C. elegans* o *C. briggsae*.
 * **Salidas**: Tablas TSV y métricas de circularización, longitud de monómero, tiempos de CPU y memoria RAM.
-* **Por qué no está en el DAG**: Arnés experimental que calibró las 4 suites empíricas por defecto (con `necat` purgado) en `nextflow.config`.
+* **Por qué no está en el DAG**: Arnés experimental que calibró las 4 combinaciones recomendadas por tipo de dato configuradas en `nextflow.config`.
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 1. Project Mission & Core Philosophy
 
-`mito_nextflow` is a Nextflow DSL2 (`>=24.04.0`) bioinformatic pipeline designed for end-to-end mitochondrial genome (*mitogenome*) capture, de novo assembly, topological filtering (unipartite & multipartite), neural polishing, dual functional annotation (MITOS2 + MitoFinder), BAM-guided homopolymer curation, oriented rotation (`trnF`), synteny evaluation, comparative genomics, and consolidated reporting.
+`mito_nextflow` is a Nextflow DSL2 (`>=24.04.0`) bioinformatic pipeline designed for end-to-end mitochondrial genome (*mitogenome*) capture, de novo assembly, topological filtering (unipartite & multipartite), neural polishing, dual functional annotation (MITOS2 *de novo* multi-reference + MitoFinder reference-based), BAM-guided homopolymer curation, oriented rotation (`trnF`), synteny evaluation, comparative genomics, and consolidated reporting. Based on Macchiaroli, Baricalla et al. (2026), *BMC Genomics* ([`10.1186/s12864-026-13332-3`](https://link.springer.com/article/10.1186/s12864-026-13332-3)); tested on nematode mitogenomes and designed for metazoans in general (other metazoan/eukaryote groups to be evaluated in future revisions; plant plastid logic should be similar but remains untested).
 
 ### Core Principles:
 1. **Universal Portability (Dual-Environment Compatibility)**:
@@ -69,7 +69,7 @@ mito_nextflow/
 │   └── validate_pipeline_inputs.py      # Preflight validator (TSV, unique IDs, DBs, RefSeq235)
 ├── modules/local/                       # Atomic Nextflow DSL2 process modules (25 .nf files)
 │   ├── annotation_compare.nf            # COMPARE_ANNOTATIONS (MITOS2 vs MitoFinder vs RefSeq)
-│   ├── assemble_autocycler.nf           # FIRST_ASSEMBLY_AUTOCYCLER (4 suites, no necat)
+│   ├── assemble_autocycler.nf           # FIRST_ASSEMBLY_AUTOCYCLER (12 assemblers; 4 tuned suites)
 │   ├── assemble_flye.nf                 # FIRST_ASSEMBLY_FLYE
 │   ├── assemble_hifiasm.nf              # FIRST_ASSEMBLY_HIFIASM (-l 0)
 │   ├── bandage.nf                       # RUN_BANDAGE_INFO (filtered_assembly/)
