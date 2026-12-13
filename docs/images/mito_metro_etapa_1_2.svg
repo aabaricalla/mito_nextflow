@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1401" height="516" viewBox="0 0 1401 516" style="color-scheme: light dark">
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#2196F3","id":"qc","label":"Ingreso de Datos, Preflight y QC"},{"color":"#FF9800","id":"captura","label":"Captura Mitocondrial (DIAMOND)"}],"height":516,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["qc"],"h":12.0,"id":"samples_in","label":"samples.tsv & FASTQ","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":140.9,"y":204.0},{"groups":["qc"],"h":12.0,"id":"check_sifs","label":"CHECK_SIFS","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":200.9,"y":204.0},{"groups":["qc"],"h":12.0,"id":"validate","label":"VALIDATE_INPUTS","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":260.9,"y":204.0},{"groups":["qc"],"h":12.0,"id":"ingest","label":"Local / ENA / SRA","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":320.9,"y":204.0},{"groups":["qc"],"h":12.0,"id":"read_stats_init","label":"Stats Iniciales","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":517.5,"y":204.0},{"groups":["qc"],"h":12.0,"id":"nanoplot_out","label":"NanoPlot opcional","patterns":[],"r":6.0,"region":"etapa1","rx":6.0,"w":12.0,"x":517.5,"y":136.0},{"groups":["captura","qc"],"h":16.8,"id":"diamond_blastx","label":"DIAMOND --long-reads","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":790.0,"y":206.4},{"groups":["captura"],"h":12.0,"id":"filter_diamond","label":"FILTER_DIAMOND Q40","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":1003.5,"y":208.8},{"groups":["captura"],"h":12.0,"id":"diamond_out","label":"ANALYZE_DIAMOND_HITS","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":1003.5,"y":344.8},{"groups":["captura"],"h":12.0,"id":"filtered_reads","label":"Lecturas MT","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":1176.0,"y":208.8},{"groups":["captura"],"h":12.0,"id":"read_stats_filt","label":"Stats Filtradas","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":1176.0,"y":276.8},{"groups":["captura"],"h":12.0,"id":"compare_reads","label":"COMPARE_READ_STATS","patterns":[],"r":6.0,"region":"etapa2","rx":6.0,"w":12.0,"x":1236.0,"y":276.8}],"regions":[{"id":"etapa1","label":"Etapa 1: Preflight Gateado, Ingesta y QC Inicial"},{"id":"etapa2","label":"Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)"}],"title":"mito_nextflow v1.1.0: Recorrido 1 (Etapas 1 y 2)","version":"1.0","width":1401}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }</style>
+<rect x="0" y="0" width="1401" height="516" fill="#2b2b2b" class="nf-metro-bg" />
+<text x="60.0" y="30.0" font-size="30.0" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" class="nf-metro-title">mito_nextflow v1.1.0: Recorrido 1 (Etapas 1 y 2)</text>
+<rect x="30.0" y="86.0" width="593.46" height="168.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="etapa1" data-section-lines="qc" />
+<circle cx="41.0" cy="71.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="etapa1" />
+<text x="41.0" y="71.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="etapa1">1</text>
+<text x="57.0" y="71.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="etapa1">Etapa 1: Preflight Gateado, Ingesta y QC Inicial</text>
+<rect x="673.46" y="154.0" width="668.46" height="236.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="etapa2" data-section-lines="captura,qc" />
+<circle cx="684.46" cy="139.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="etapa2" />
+<text x="684.46" y="139.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="etapa2">2</text>
+<text x="700.46" y="139.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="etapa2">Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)</text>
+<path d="M789.96,208.8 L1003.46,208.8" stroke="#FF9800" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-captura" data-line-id="captura" />
+<path d="M789.96,208.8 L892.46,208.8 Q902.46,208.8,904.6140965591117,218.5652377346393 L930.3059034408884,335.0347622653607 Q932.46,344.8,942.46,344.8 L1003.46,344.8" stroke="#FF9800" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-captura" data-line-id="captura" />
+<path d="M1003.46,208.8 L1175.96,208.8" stroke="#FF9800" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-captura" data-line-id="captura" />
+<path d="M1003.46,208.8 L1094.71,208.8 Q1104.71,208.8,1108.746402065763,217.94917801572933 L1130.673597934237,267.6508219842707 Q1134.71,276.8,1144.71,276.8 L1175.96,276.8" stroke="#FF9800" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-captura" data-line-id="captura" />
+<path d="M1175.96,276.8 L1235.96,276.8" stroke="#FF9800" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-captura" data-line-id="captura" />
+<path d="M140.875,204.0 L200.875,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M200.875,204.0 L260.875,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M260.875,204.0 L320.875,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M320.875,204.0 L517.5,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M320.875,204.0 L406.5,204.0 Q416.5,204.0,420.53640206576296,194.85082198427068 L442.46359793423704,145.14917801572932 Q446.5,136.0,456.5,136.0 L517.5,136.0" stroke="#2196F3" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M517.5,204.0 L623.46,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M673.46,204.0 L789.96,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<path d="M623.46,204.0 L673.46,204.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-qc" data-line-id="qc" />
+<g class="nf-metro-station-group" data-node-id="samples_in" data-node-cx="140.9" data-node-cy="204.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="134.875" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="samples_in" data-station-lines="qc" data-station-label="samples.tsv &amp; FASTQ" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+<g data-station-id="samples_in">
+<path d="M96.375,184.0 L118.875,184.0 L128.875,194.0 L128.875,221.5 Q128.875,224.0,126.375,224.0 L96.375,224.0 Q93.875,224.0,93.875,221.5 L93.875,186.5 Q93.875,184.0,96.375,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M118.875,184.0 L118.875,194.0 L128.875,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M118.875,184.0 L118.875,194.0 L128.875,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="93.875" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="111.375" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="111.375" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Insumos</text>
+<path d="M54.837500000000006,184.0 L77.3375,184.0 L87.3375,194.0 L87.3375,221.5 Q87.3375,224.0,84.8375,224.0 L54.837500000000006,224.0 Q52.337500000000006,224.0,52.337500000000006,221.5 L52.337500000000006,186.5 Q52.337500000000006,184.0,54.837500000000006,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M77.3375,184.0 L77.3375,194.0 L87.3375,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M77.3375,184.0 L77.3375,194.0 L87.3375,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="52.337500000000006" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="69.8375" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTQ</text>
+<text x="69.8375" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Insumos</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="check_sifs" data-node-cx="200.9" data-node-cy="204.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="194.875" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="check_sifs" data-station-lines="qc" data-station-label="CHECK_SIFS" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+</g>
+<g class="nf-metro-station-group" data-node-id="validate" data-node-cx="260.9" data-node-cy="204.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="254.875" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="validate" data-station-lines="qc" data-station-label="VALIDATE_INPUTS" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+</g>
+<g class="nf-metro-station-group" data-node-id="ingest" data-node-cx="320.9" data-node-cy="204.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="314.875" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="ingest" data-station-lines="qc" data-station-label="Local / ENA / SRA" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+</g>
+<g class="nf-metro-station-group" data-node-id="read_stats_init" data-node-cx="517.5" data-node-cy="204.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="511.5" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="read_stats_init" data-station-lines="qc" data-station-label="Stats Iniciales" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+</g>
+<g class="nf-metro-station-group" data-node-id="nanoplot_out" data-node-cx="517.5" data-node-cy="136.0" data-node-r="6.0" data-node-groups="qc" data-node-region="etapa1" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="511.5" y="130.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="nanoplot_out" data-station-lines="qc" data-station-label="NanoPlot opcional" data-section-id="etapa1" data-section-name="Etapa 1: Preflight Gateado, Ingesta y QC Inicial" />
+<g data-station-id="nanoplot_out">
+<path d="M532.0,116.0 L554.5,116.0 L564.5,126.0 L564.5,153.5 Q564.5,156.0,562.0,156.0 L532.0,156.0 Q529.5,156.0,529.5,153.5 L529.5,118.5 Q529.5,116.0,532.0,116.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M554.5,116.0 L554.5,126.0 L564.5,126.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M554.5,116.0 L554.5,126.0 L564.5,126.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="529.5" y="134.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="547.0" y="142.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">HTML</text>
+<text x="547.0" y="160.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">NanoPlot</text>
+<path d="M578.9,116.0 L601.4,116.0 L611.4,126.0 L611.4,153.5 Q611.4,156.0,608.9,156.0 L578.9,156.0 Q576.4,156.0,576.4,153.5 L576.4,118.5 Q576.4,116.0,578.9,116.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M601.4,116.0 L601.4,126.0 L611.4,126.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M601.4,116.0 L601.4,126.0 L611.4,126.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="576.4" y="134.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="593.9" y="142.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">PNG</text>
+<text x="593.9" y="160.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">NanoPlot</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="diamond_blastx" data-node-cx="790.0" data-node-cy="206.4" data-node-r="6.0" data-node-groups="captura,qc" data-node-region="etapa2" data-node-w="12.0" data-node-h="16.8" data-node-rx="6.0">
+<rect x="783.96" y="198.0" width="12.0" height="16.8" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="diamond_blastx" data-station-lines="captura,qc" data-station-label="DIAMOND --long-reads" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+</g>
+<g class="nf-metro-station-group" data-node-id="filter_diamond" data-node-cx="1003.5" data-node-cy="208.8" data-node-r="6.0" data-node-groups="captura" data-node-region="etapa2" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="997.46" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="filter_diamond" data-station-lines="captura" data-station-label="FILTER_DIAMOND Q40" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+</g>
+<g class="nf-metro-station-group" data-node-id="diamond_out" data-node-cx="1003.5" data-node-cy="344.8" data-node-r="6.0" data-node-groups="captura" data-node-region="etapa2" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="997.46" y="338.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="diamond_out" data-station-lines="captura" data-station-label="ANALYZE_DIAMOND_HITS" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+<g data-station-id="diamond_out">
+<path d="M1017.96,324.8 L1040.46,324.8 L1050.46,334.8 L1050.46,362.3 Q1050.46,364.8,1047.96,364.8 L1017.96,364.8 Q1015.46,364.8,1015.46,362.3 L1015.46,327.3 Q1015.46,324.8,1017.96,324.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1040.46,324.8 L1040.46,334.8 L1050.46,334.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1040.46,324.8 L1040.46,334.8 L1050.46,334.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1015.46" y="343.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1032.96" y="350.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="1032.96" y="368.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Boxplot/UpSet</text>
+<path d="M1091.6725000000001,324.8 L1114.1725000000001,324.8 L1124.1725000000001,334.8 L1124.1725000000001,362.3 Q1124.1725000000001,364.8,1121.6725000000001,364.8 L1091.6725000000001,364.8 Q1089.1725000000001,364.8,1089.1725000000001,362.3 L1089.1725000000001,327.3 Q1089.1725000000001,324.8,1091.6725000000001,324.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1114.1725000000001,324.8 L1114.1725000000001,334.8 L1124.1725000000001,334.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1114.1725000000001,324.8 L1114.1725000000001,334.8 L1124.1725000000001,334.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1089.1725000000001" y="343.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1106.6725000000001" y="350.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">PDF</text>
+<text x="1106.6725000000001" y="368.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Boxplot/UpSet</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="filtered_reads" data-node-cx="1176.0" data-node-cy="208.8" data-node-r="6.0" data-node-groups="captura" data-node-region="etapa2" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1169.96" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="filtered_reads" data-station-lines="captura" data-station-label="Lecturas MT" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+<g data-station-id="filtered_reads">
+<path d="M1190.46,188.8 L1212.96,188.8 L1222.96,198.8 L1222.96,226.3 Q1222.96,228.8,1220.46,228.8 L1190.46,228.8 Q1187.96,228.8,1187.96,226.3 L1187.96,191.3 Q1187.96,188.8,1190.46,188.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1212.96,188.8 L1212.96,198.8 L1222.96,198.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1212.96,188.8 L1212.96,198.8 L1222.96,198.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1187.96" y="207.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1205.46" y="214.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTQ</text>
+<text x="1205.46" y="232.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">MT Q40</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="read_stats_filt" data-node-cx="1176.0" data-node-cy="276.8" data-node-r="6.0" data-node-groups="captura" data-node-region="etapa2" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1169.96" y="270.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="read_stats_filt" data-station-lines="captura" data-station-label="Stats Filtradas" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+</g>
+<g class="nf-metro-station-group" data-node-id="compare_reads" data-node-cx="1236.0" data-node-cy="276.8" data-node-r="6.0" data-node-groups="captura" data-node-region="etapa2" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1229.96" y="270.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="compare_reads" data-station-lines="captura" data-station-label="COMPARE_READ_STATS" data-section-id="etapa2" data-section-name="Etapa 2: Captura Mitocondrial (DIAMOND gencode 5)" />
+<g data-station-id="compare_reads">
+<path d="M1250.46,256.8 L1272.96,256.8 L1282.96,266.8 L1282.96,294.3 Q1282.96,296.8,1280.46,296.8 L1250.46,296.8 Q1247.96,296.8,1247.96,294.3 L1247.96,259.3 Q1247.96,256.8,1250.46,256.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1272.96,256.8 L1272.96,266.8 L1282.96,266.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1272.96,256.8 L1272.96,266.8 L1282.96,266.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1247.96" y="275.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1265.46" y="282.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="1265.46" y="300.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Pre/Post</text>
+<path d="M1297.3600000000001,256.8 L1319.8600000000001,256.8 L1329.8600000000001,266.8 L1329.8600000000001,294.3 Q1329.8600000000001,296.8,1327.3600000000001,296.8 L1297.3600000000001,296.8 Q1294.8600000000001,296.8,1294.8600000000001,294.3 L1294.8600000000001,259.3 Q1294.8600000000001,256.8,1297.3600000000001,256.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1319.8600000000001,256.8 L1319.8600000000001,266.8 L1329.8600000000001,266.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1319.8600000000001,256.8 L1319.8600000000001,266.8 L1329.8600000000001,266.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1294.8600000000001" y="275.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1312.3600000000001" y="282.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">PDF</text>
+<text x="1312.3600000000001" y="300.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Pre/Post</text>
+</g>
+</g>
+<text x="789.96" y="190.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">DIAMOND --long-reads</text>
+<text x="789.96" y="190.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="diamond_blastx" class="nf-metro-station-label">DIAMOND --long-reads</text>
+<text x="200.875" y="190.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">CHECK_SIFS</text>
+<text x="200.875" y="190.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="check_sifs" class="nf-metro-station-label">CHECK_SIFS</text>
+<text x="1003.46" y="219.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">FILTER_DIAMOND Q40</text>
+<text x="1003.46" y="219.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="filter_diamond" class="nf-metro-station-label">FILTER_DIAMOND Q40</text>
+<text x="260.875" y="215.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">VALIDATE_INPUTS</text>
+<text x="260.875" y="215.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="validate" class="nf-metro-station-label">VALIDATE_INPUTS</text>
+<text x="1157.4850000000001" y="287.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Stats Filtradas</text>
+<text x="1157.4850000000001" y="287.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="read_stats_filt" class="nf-metro-station-label">Stats Filtradas</text>
+<text x="320.875" y="151.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto"><tspan x="320.875" dy="0em">Local</tspan><tspan x="320.875" dy="1.2em">/ ENA</tspan><tspan x="320.875" dy="1.2em">/ SRA</tspan></text>
+<text x="320.875" y="151.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="ingest" class="nf-metro-station-label"><tspan x="320.875" dy="0em">Local</tspan><tspan x="320.875" dy="1.2em">/ ENA</tspan><tspan x="320.875" dy="1.2em">/ SRA</tspan></text>
+<text x="517.5" y="215.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Stats Iniciales</text>
+<text x="517.5" y="215.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="read_stats_init" class="nf-metro-station-label">Stats Iniciales</text>
+<rect x="30.0" y="420.0" width="368.0" height="72.0" rx="6" ry="6" fill="rgba(0, 0, 0, 0.3)" class="nf-metro-legend-bg" />
+<path d="M42.0,444.0 L66.0,444.0" stroke="#2196F3" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="78.0" y="444.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Ingreso de Datos, Preflight y QC</text>
+<path d="M42.0,468.0 L66.0,468.0" stroke="#FF9800" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="78.0" y="468.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Captura Mitocondrial (DIAMOND)</text>
+<text x="1371.0" y="508.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v2.1.0</text>
+</svg>
