@@ -1,0 +1,112 @@
+%%metro title: mito_nextflow v1.1.0: Mitogenome Pipeline Transit Network
+%%metro style: nfcore
+%%metro font_scale: 1.25
+%%metro stroke_scale: 1.2
+
+%%metro line: qc | Data Ingestion, Preflight & QC | #2196F3
+%%metro line: captura | Mitochondrial Capture (DIAMOND) | #FF9800
+%%metro line: ensamble | De Novo Assembly & Topological Filter | #4CAF50
+%%metro line: curacion | Polishing, Prelim Annotation & BAM Curation | #9C27B0
+%%metro line: anotacion | trnF Rotation, Dual Comparison & Synteny | #E91E63
+%%metro line: validacion | Coverage, Comparative Genomics & Report | #00BCD4
+
+%%metro file: samples_in | TSV, FASTQ | Inputs | banner
+%%metro file: diamond_out | TSV, PDF | DIAMOND | banner
+%%metro file: bandage_qc | GFA, TXT | Bandage | banner
+%%metro file: curation_table | TSV, VCF | BAM Indels | banner
+%%metro file: compare_ann | TSV, TXT | MITOS2/MF | banner
+%%metro file: circular_plot | PNG, SVG | gbdraw | banner
+%%metro file: vcf_table | VCF, TSV | Variants | banner
+%%metro file: report_out | PDF, TXT | Report | banner
+
+%%metro grid: stage1 | 0,0
+%%metro grid: stage2 | 1,0
+%%metro grid: stage3 | 2,0
+%%metro grid: stage4 | 2,1
+%%metro grid: stage5 | 1,1
+%%metro grid: stage6 | 0,1
+
+graph LR
+    subgraph stage1 ["Stage 1: Preflight, Ingestion & QC"]
+        %%metro number: 1
+        samples_in[samples.tsv & FASTQ]
+        preflight[CHECK_SIFS & VALIDATE]
+        ingest[Local / ENA / SRA]
+        read_stats_init[Raw Stats & NanoPlot]
+
+        samples_in -->|qc| preflight
+        preflight -->|qc| ingest
+        ingest -->|qc| read_stats_init
+    end
+
+    subgraph stage2 ["Stage 2: Mitochondrial Capture (DIAMOND)"]
+        %%metro number: 2
+        diamond_blastx[DIAMOND --long-reads]
+        filter_diamond[FILTER_DIAMOND Q40]
+        diamond_out[Boxplot & UpSet]
+        compare_reads[COMPARE_READ_STATS]
+
+        diamond_blastx -->|captura| filter_diamond
+        diamond_blastx -->|captura| diamond_out
+        filter_diamond -->|captura| compare_reads
+    end
+
+    subgraph stage3 ["Stage 3: Assembly & Topological Filter"]
+        %%metro number: 3
+        assemble[Autocycler / Hifiasm / Flye]
+        align_asm[Minimap2 Self & DIAMOND]
+        filter_assembly[FILTER_ASSEMBLY Uni/Multi]
+        bandage_qc[Bandage & Circularize]
+
+        assemble -->|ensamble| align_asm
+        align_asm -->|ensamble| filter_assembly
+        filter_assembly -->|ensamble| bandage_qc
+    end
+
+    subgraph stage4 ["Stage 4: Polishing, Prelim Annot & BAM Curation"]
+        %%metro number: 4
+        %%metro direction: RL
+        medaka_polish[Medaka HAC->SUP]
+        prelim_annot[Prelim Annot MITOS2/MF]
+        curate_hp[BAM Homopolymer Curation]
+        curation_table[VCFv4.2 & Re-annotation]
+
+        medaka_polish -->|curacion| prelim_annot
+        prelim_annot -->|curacion| curate_hp
+        curate_hp -->|curacion| curation_table
+    end
+
+    subgraph stage5 ["Stage 5: trnF Rotation, Comparison & Synteny"]
+        %%metro number: 5
+        %%metro direction: RL
+        rotate_trnf[ROTATE_ASSEMBLY trnF]
+        compare_ann[COMPARE_ANNOTATIONS]
+        synteny[CHECK_GENE_ORDER]
+
+        rotate_trnf -->|anotacion| compare_ann
+        rotate_trnf -->|anotacion,validacion| synteny
+    end
+
+    subgraph stage6 ["Stage 6: Coverage, Comparative Genomics & Report"]
+        %%metro number: 6
+        %%metro direction: RL
+        depth_map[Depth -Q10 & -F2308]
+        gbdraw[gbdraw Circular Map]
+        circular_plot[PNG / SVG Plots]
+        variants[RefSeq 1-5+C & Host]
+        vcf_table[dnadiff & NucDiff]
+        report_out[Consolidated Report]
+
+        depth_map -->|anotacion,validacion| gbdraw
+        gbdraw -->|anotacion,validacion| circular_plot
+        gbdraw -->|anotacion,validacion| variants
+        variants -->|anotacion,validacion| vcf_table
+        variants -->|anotacion,validacion| report_out
+    end
+
+    %% Inter-stage transitions
+    read_stats_init -->|qc| diamond_blastx
+    filter_diamond -->|captura| assemble
+    filter_assembly -->|ensamble| medaka_polish
+    curation_table -->|curacion| rotate_trnf
+    synteny -->|anotacion,validacion| depth_map

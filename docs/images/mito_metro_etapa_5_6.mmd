@@ -1,0 +1,50 @@
+%%metro title: mito_nextflow v1.1.0: Recorrido 3 (Etapas 5 y 6)
+%%metro style: nfcore
+%%metro font_scale: 1.25
+%%metro stroke_scale: 1.2
+
+%%metro line: anotacion | Rotación trnF, Comparación Dual y Sintenia | #E91E63
+%%metro line: validacion | Cobertura, Genómica Comparada y Reporte | #00BCD4
+
+%%metro file: input_curated | FASTA, GFF3 | Curado | banner
+%%metro file: rot_out | GFF3, GB, JSON | trnF | banner
+%%metro file: comp_out | TSV, TXT | MITOS2/MF | banner
+%%metro file: circular_plot | PNG, SVG | gbdraw | banner
+%%metro file: vcf_out | VCF, TSV | Variantes | banner
+%%metro file: host_bam | BAM | Hospedador | banner
+%%metro file: final_report | PDF, TXT | Reporte | banner
+
+graph LR
+    subgraph etapa5 ["Etapa 5: Rotación trnF, Comparación Dual y Sintenia"]
+        %%metro number: 5
+        input_curated[Ensamble Curado]
+        rotate_trnf[ROTATE_ASSEMBLY trnF]
+        rot_out[FASTA, GFF3, GB, JSON]
+        comp_out[COMPARE_ANNOTATIONS]
+        synteny[CHECK_GENE_ORDER]
+
+        input_curated -->|anotacion| rotate_trnf
+        rotate_trnf -->|anotacion| rot_out
+        input_curated -->|anotacion| comp_out
+        rotate_trnf -->|anotacion| synteny
+    end
+
+    subgraph etapa6 ["Etapa 6: Cobertura, Genómica Comparada y Reporte"]
+        %%metro number: 6
+        depth_map[Profundidad -Q10 & -F2308]
+        gbdraw[gbdraw & Stats]
+        circular_plot[Mapa Circular]
+        variants[RefSeq Clados 1-5+C]
+        vcf_out[dnadiff & NucDiff]
+        host_bam[HOST_MAPPING opcional]
+        final_report[GENERATE_FINAL_REPORT]
+
+        depth_map -->|validacion| gbdraw
+        gbdraw -->|validacion| circular_plot
+        depth_map -->|validacion| variants
+        variants -->|validacion| vcf_out
+        variants -->|validacion| host_bam
+        variants -->|validacion| final_report
+    end
+
+    synteny -->|anotacion| depth_map

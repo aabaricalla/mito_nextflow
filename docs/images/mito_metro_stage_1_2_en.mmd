@@ -1,0 +1,48 @@
+%%metro title: mito_nextflow v1.1.0: Route 1 (Stages 1 & 2)
+%%metro style: nfcore
+%%metro font_scale: 1.25
+%%metro stroke_scale: 1.2
+
+%%metro line: qc | Data Ingestion, Preflight & QC | #2196F3
+%%metro line: captura | Mitochondrial Capture (DIAMOND) | #FF9800
+
+%%metro file: samples_in | TSV, FASTQ | Inputs | banner
+%%metro file: nanoplot_out | HTML, PNG | NanoPlot | banner
+%%metro file: diamond_out | TSV, PDF | Boxplot/UpSet | banner
+%%metro file: compare_reads | TSV, PDF | Pre/Post | banner
+%%metro file: filtered_reads | FASTQ | MT Q40 | banner
+
+graph LR
+    subgraph stage1 ["Stage 1: Gated Preflight, Ingestion & Initial QC"]
+        %%metro number: 1
+        samples_in[samples.tsv & FASTQ]
+        check_sifs[CHECK_SIFS]
+        validate[VALIDATE_INPUTS]
+        ingest[Local / ENA / SRA]
+        read_stats_init[Initial Stats]
+        nanoplot_out[NanoPlot optional]
+
+        samples_in -->|qc| check_sifs
+        check_sifs -->|qc| validate
+        validate -->|qc| ingest
+        ingest -->|qc| read_stats_init
+        ingest -->|qc| nanoplot_out
+    end
+
+    subgraph stage2 ["Stage 2: Mitochondrial Capture (DIAMOND gencode 5)"]
+        %%metro number: 2
+        diamond_blastx[DIAMOND --long-reads]
+        filter_diamond[FILTER_DIAMOND Q40]
+        diamond_out[ANALYZE_DIAMOND_HITS]
+        filtered_reads[MT Reads]
+        read_stats_filt[Filtered Stats]
+        compare_reads[COMPARE_READ_STATS]
+
+        diamond_blastx -->|captura| filter_diamond
+        diamond_blastx -->|captura| diamond_out
+        filter_diamond -->|captura| filtered_reads
+        filter_diamond -->|captura| read_stats_filt
+        read_stats_filt -->|captura| compare_reads
+    end
+
+    read_stats_init -->|qc| diamond_blastx

@@ -1,0 +1,46 @@
+%%metro title: mito_nextflow v1.1.0: Route 2 (Stages 3 & 4)
+%%metro style: nfcore
+%%metro font_scale: 1.25
+%%metro stroke_scale: 1.2
+
+%%metro line: ensamble | De Novo Assembly & Topological Filter | #4CAF50
+%%metro line: curacion | Polishing, Prelim Annotation & BAM Curation | #9C27B0
+
+%%metro file: input_reads | FASTQ | MT Q40 | banner
+%%metro file: bandage_out | GFA, TXT | Bandage | banner
+%%metro file: topology_out | JSON, FASTA | Topology | banner
+%%metro file: curation_table | TSV, VCF | BAM Indels | banner
+%%metro file: curated_annot | FASTA, GFF3 | Curated | banner
+
+graph LR
+    subgraph stage3 ["Stage 3: De Novo Assembly & Topological Filter"]
+        %%metro number: 3
+        input_reads[MT Reads]
+        assemble[Autocycler / Hifiasm / Flye]
+        self_align[Minimap2 Self & DIAMOND]
+        topology_out[FILTER_ASSEMBLY Uni/Multi]
+        bandage_out[Bandage & Circularize]
+
+        input_reads -->|ensamble| assemble
+        assemble -->|ensamble| self_align
+        self_align -->|ensamble| topology_out
+        topology_out -->|ensamble| bandage_out
+    end
+
+    subgraph stage4 ["Stage 4: Polishing, Prelim Annotation & BAM Curation"]
+        %%metro number: 4
+        medaka_polish[Medaka HAC->SUP]
+        prelim_annot[MITOS2 / MitoFinder]
+        map_draft[MAP_DRAFT & BAM]
+        homopolymer[CORRECT_HOMOPOLYMER]
+        curation_table[Indels & VCFv4.2]
+        curated_annot[Re-annotation count>0]
+
+        medaka_polish -->|curacion| prelim_annot
+        prelim_annot -->|curacion| map_draft
+        map_draft -->|curacion| homopolymer
+        homopolymer -->|curacion| curation_table
+        homopolymer -->|curacion| curated_annot
+    end
+
+    topology_out -->|ensamble| medaka_polish
