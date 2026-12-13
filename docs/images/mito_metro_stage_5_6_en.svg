@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1406" height="516" viewBox="0 0 1406 516" style="color-scheme: light dark">
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#E91E63","id":"anotacion","label":"trnF Rotation, Dual Comparison & Synteny"},{"color":"#00BCD4","id":"validacion","label":"Coverage, Comparative Genomics & Report"}],"height":516,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["anotacion"],"h":12.0,"id":"input_curated","label":"Curated Assembly","patterns":[],"r":6.0,"region":"stage5","rx":6.0,"w":12.0,"x":124.0,"y":204.0},{"groups":["anotacion"],"h":12.0,"id":"rotate_trnf","label":"ROTATE_ASSEMBLY trnF","patterns":[],"r":6.0,"region":"stage5","rx":6.0,"w":12.0,"x":255.0,"y":272.0},{"groups":["anotacion"],"h":12.0,"id":"rot_out","label":"FASTA, GFF3, GB, JSON","patterns":[],"r":6.0,"region":"stage5","rx":6.0,"w":12.0,"x":408.5,"y":272.0},{"groups":["anotacion"],"h":12.0,"id":"comp_out","label":"COMPARE_ANNOTATIONS","patterns":[],"r":6.0,"region":"stage5","rx":6.0,"w":12.0,"x":255.0,"y":204.0},{"groups":["anotacion"],"h":12.0,"id":"synteny","label":"CHECK_GENE_ORDER","patterns":[],"r":6.0,"region":"stage5","rx":6.0,"w":12.0,"x":408.5,"y":204.0},{"groups":["anotacion","validacion"],"h":16.8,"id":"depth_map","label":"Depth -Q10 & -F2308","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":712.4,"y":206.4},{"groups":["validacion"],"h":12.0,"id":"gbdraw","label":"gbdraw & Stats","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":939.2,"y":208.8},{"groups":["validacion"],"h":12.0,"id":"circular_plot","label":"Circular Map","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":1224.6,"y":140.8},{"groups":["validacion"],"h":12.0,"id":"variants","label":"RefSeq Clades 1-5+C","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":939.2,"y":276.8},{"groups":["validacion"],"h":12.0,"id":"vcf_out","label":"dnadiff & NucDiff","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":1224.6,"y":208.8},{"groups":["validacion"],"h":12.0,"id":"host_bam","label":"HOST_MAPPING optional","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":1224.6,"y":276.8},{"groups":["validacion"],"h":12.0,"id":"final_report","label":"GENERATE_FINAL_REPORT","patterns":[],"r":6.0,"region":"stage6","rx":6.0,"w":12.0,"x":1224.6,"y":344.8}],"regions":[{"id":"stage5","label":"Stage 5: trnF Rotation, Dual Comparison & Synteny"},{"id":"stage6","label":"Stage 6: Coverage, Comparative Genomics & Report"}],"title":"mito_nextflow v1.1.0: Route 3 (Stages 5 & 6)","version":"1.0","width":1406}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }</style>
+<rect x="0" y="0" width="1406" height="516" fill="#2b2b2b" class="nf-metro-bg" />
+<text x="60.0" y="30.0" font-size="30.0" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" class="nf-metro-title">mito_nextflow v1.1.0: Route 3 (Stages 5 &amp; 6)</text>
+<rect x="20.0" y="154.0" width="531.5" height="168.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="stage5" data-section-lines="anotacion" />
+<circle cx="31.0" cy="127.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="stage5" />
+<text x="31.0" y="127.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="stage5">5</text>
+<text x="47.0" y="115.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="stage5"><tspan x="47.0" dy="0em">Stage 5: trnF Rotation, Dual Comparison &amp;</tspan><tspan x="47.0" dy="1.2em">Synteny</tspan></text>
+<rect x="601.5" y="86.0" width="745.25" height="304.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="stage6" data-section-lines="anotacion,validacion" />
+<circle cx="612.5" cy="71.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="stage6" />
+<text x="612.5" y="71.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="stage6">6</text>
+<text x="628.5" y="71.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="stage6">Stage 6: Coverage, Comparative Genomics &amp; Report</text>
+<path d="M712.375,208.8 L939.25,208.8" stroke="#00BCD4" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M939.25,208.8 L1056.9375,208.8 Q1066.9375,208.8,1070.973902065763,199.6508219842707 L1092.901097934237,149.94917801572933 Q1096.9375,140.8,1106.9375,140.8 L1224.625,140.8" stroke="#00BCD4" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M712.375,208.8 L809.25,208.8 Q819.25,208.8,823.2864020657629,217.94917801572933 L845.2135979342371,267.6508219842707 Q849.25,276.8,859.25,276.8 L939.25,276.8" stroke="#00BCD4" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M939.25,276.8 L1174.625,276.8 Q1184.625,276.8,1188.661402065763,267.6508219842707 L1210.588597934237,217.94917801572933 Q1214.625,208.8,1224.625,208.8 L1224.625,208.8" stroke="#00BCD4" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M939.25,276.8 L1224.625,276.8" stroke="#00BCD4" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M939.25,276.8 L1036.125,276.8 Q1046.125,276.8,1050.161402065763,285.94917801572933 L1072.088597934237,335.6508219842707 Q1076.125,344.8,1086.125,344.8 L1224.625,344.8" stroke="#00BCD4" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-validacion" data-line-id="validacion" />
+<path d="M124.0,204.0 L204.0,204.0 Q214.0,204.0,218.03640206576293,213.14917801572932 L239.96359793423707,262.8508219842707 Q244.0,272.0,254.0,272.0 L255.0,272.0" stroke="#E91E63" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M255.0,272.0 L408.5,272.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M124.0,204.0 L255.0,204.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M255.0,272.0 L358.5,272.0 Q368.5,272.0,372.53640206576296,262.8508219842707 L394.46359793423704,213.14917801572932 Q398.5,204.0,408.5,204.0 L408.5,204.0" stroke="#E91E63" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M408.5,204.0 L551.5,204.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M601.5,204.0 L712.375,204.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<path d="M551.5,204.0 L601.5,204.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-anotacion" data-line-id="anotacion" />
+<g class="nf-metro-station-group" data-node-id="input_curated" data-node-cx="124.0" data-node-cy="204.0" data-node-r="6.0" data-node-groups="anotacion" data-node-region="stage5" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="118.0" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="input_curated" data-station-lines="anotacion" data-station-label="Curated Assembly" data-section-id="stage5" data-section-name="Stage 5: trnF Rotation, Dual Comparison &amp; Synteny" />
+<g data-station-id="input_curated">
+<path d="M79.5,184.0 L102.0,184.0 L112.0,194.0 L112.0,221.5 Q112.0,224.0,109.5,224.0 L79.5,224.0 Q77.0,224.0,77.0,221.5 L77.0,186.5 Q77.0,184.0,79.5,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M102.0,184.0 L102.0,194.0 L112.0,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M102.0,184.0 L102.0,194.0 L112.0,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="77.0" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="94.5" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTA</text>
+<text x="94.5" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Curated</text>
+<path d="M37.962500000000006,184.0 L60.462500000000006,184.0 L70.4625,194.0 L70.4625,221.5 Q70.4625,224.0,67.9625,224.0 L37.962500000000006,224.0 Q35.462500000000006,224.0,35.462500000000006,221.5 L35.462500000000006,186.5 Q35.462500000000006,184.0,37.962500000000006,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M60.462500000000006,184.0 L60.462500000000006,194.0 L70.4625,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M60.462500000000006,184.0 L60.462500000000006,194.0 L70.4625,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="35.462500000000006" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="52.962500000000006" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GFF3</text>
+<text x="52.962500000000006" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Curated</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="rotate_trnf" data-node-cx="255.0" data-node-cy="272.0" data-node-r="6.0" data-node-groups="anotacion" data-node-region="stage5" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="249.0" y="266.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="rotate_trnf" data-station-lines="anotacion" data-station-label="ROTATE_ASSEMBLY trnF" data-section-id="stage5" data-section-name="Stage 5: trnF Rotation, Dual Comparison &amp; Synteny" />
+</g>
+<g class="nf-metro-station-group" data-node-id="rot_out" data-node-cx="408.5" data-node-cy="272.0" data-node-r="6.0" data-node-groups="anotacion" data-node-region="stage5" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="402.5" y="266.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="rot_out" data-station-lines="anotacion" data-station-label="FASTA, GFF3, GB, JSON" data-section-id="stage5" data-section-name="Stage 5: trnF Rotation, Dual Comparison &amp; Synteny" />
+<g data-station-id="rot_out">
+<path d="M423.0,252.0 L445.5,252.0 L455.5,262.0 L455.5,289.5 Q455.5,292.0,453.0,292.0 L423.0,292.0 Q420.5,292.0,420.5,289.5 L420.5,254.5 Q420.5,252.0,423.0,252.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M445.5,252.0 L445.5,262.0 L455.5,262.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M445.5,252.0 L445.5,262.0 L455.5,262.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="420.5" y="270.40000000000003" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="438.0" y="278.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GFF3</text>
+<text x="438.0" y="296.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">trnF</text>
+<path d="M462.0,252.0 L484.5,252.0 L494.5,262.0 L494.5,289.5 Q494.5,292.0,492.0,292.0 L462.0,292.0 Q459.5,292.0,459.5,289.5 L459.5,254.5 Q459.5,252.0,462.0,252.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M484.5,252.0 L484.5,262.0 L494.5,262.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M484.5,252.0 L484.5,262.0 L494.5,262.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="459.5" y="270.40000000000003" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="477.0" y="278.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GB</text>
+<text x="477.0" y="296.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">trnF</text>
+<path d="M501.0,252.0 L523.5,252.0 L533.5,262.0 L533.5,289.5 Q533.5,292.0,531.0,292.0 L501.0,292.0 Q498.5,292.0,498.5,289.5 L498.5,254.5 Q498.5,252.0,501.0,252.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M523.5,252.0 L523.5,262.0 L533.5,262.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M523.5,252.0 L523.5,262.0 L533.5,262.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="498.5" y="270.40000000000003" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="516.0" y="278.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">JSON</text>
+<text x="516.0" y="296.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">trnF</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="comp_out" data-node-cx="255.0" data-node-cy="204.0" data-node-r="6.0" data-node-groups="anotacion" data-node-region="stage5" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="249.0" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="comp_out" data-station-lines="anotacion" data-station-label="COMPARE_ANNOTATIONS" data-section-id="stage5" data-section-name="Stage 5: trnF Rotation, Dual Comparison &amp; Synteny" />
+<g data-station-id="comp_out">
+<path d="M269.5,184.0 L292.0,184.0 L302.0,194.0 L302.0,221.5 Q302.0,224.0,299.5,224.0 L269.5,224.0 Q267.0,224.0,267.0,221.5 L267.0,186.5 Q267.0,184.0,269.5,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M292.0,184.0 L292.0,194.0 L302.0,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M292.0,184.0 L292.0,194.0 L302.0,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="267.0" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="284.5" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="284.5" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">MITOS2/MF</text>
+<path d="M321.7625,184.0 L344.2625,184.0 L354.2625,194.0 L354.2625,221.5 Q354.2625,224.0,351.7625,224.0 L321.7625,224.0 Q319.2625,224.0,319.2625,221.5 L319.2625,186.5 Q319.2625,184.0,321.7625,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M344.2625,184.0 L344.2625,194.0 L354.2625,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M344.2625,184.0 L344.2625,194.0 L354.2625,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="319.2625" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="336.7625" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TXT</text>
+<text x="336.7625" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">MITOS2/MF</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="synteny" data-node-cx="408.5" data-node-cy="204.0" data-node-r="6.0" data-node-groups="anotacion" data-node-region="stage5" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="402.5" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="synteny" data-station-lines="anotacion" data-station-label="CHECK_GENE_ORDER" data-section-id="stage5" data-section-name="Stage 5: trnF Rotation, Dual Comparison &amp; Synteny" />
+</g>
+<g class="nf-metro-station-group" data-node-id="depth_map" data-node-cx="712.4" data-node-cy="206.4" data-node-r="6.0" data-node-groups="anotacion,validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="16.8" data-node-rx="6.0">
+<rect x="706.375" y="198.0" width="12.0" height="16.8" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="depth_map" data-station-lines="anotacion,validacion" data-station-label="Depth -Q10 &amp; -F2308" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+</g>
+<g class="nf-metro-station-group" data-node-id="gbdraw" data-node-cx="939.2" data-node-cy="208.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="933.25" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="gbdraw" data-station-lines="validacion" data-station-label="gbdraw &amp; Stats" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+</g>
+<g class="nf-metro-station-group" data-node-id="circular_plot" data-node-cx="1224.6" data-node-cy="140.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1218.625" y="134.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="circular_plot" data-station-lines="validacion" data-station-label="Circular Map" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+<g data-station-id="circular_plot">
+<path d="M1239.125,120.80000000000001 L1261.625,120.80000000000001 L1271.625,130.8 L1271.625,158.3 Q1271.625,160.8,1269.125,160.8 L1239.125,160.8 Q1236.625,160.8,1236.625,158.3 L1236.625,123.30000000000001 Q1236.625,120.80000000000001,1239.125,120.80000000000001 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1261.625,120.80000000000001 L1261.625,130.8 L1271.625,130.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1261.625,120.80000000000001 L1261.625,130.8 L1271.625,130.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1236.625" y="139.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1254.125" y="146.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">PNG</text>
+<text x="1254.125" y="164.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">gbdraw</text>
+<path d="M1278.125,120.80000000000001 L1300.625,120.80000000000001 L1310.625,130.8 L1310.625,158.3 Q1310.625,160.8,1308.125,160.8 L1278.125,160.8 Q1275.625,160.8,1275.625,158.3 L1275.625,123.30000000000001 Q1275.625,120.80000000000001,1278.125,120.80000000000001 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1300.625,120.80000000000001 L1300.625,130.8 L1310.625,130.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1300.625,120.80000000000001 L1300.625,130.8 L1310.625,130.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1275.625" y="139.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1293.125" y="146.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">SVG</text>
+<text x="1293.125" y="164.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">gbdraw</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="variants" data-node-cx="939.2" data-node-cy="276.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="933.25" y="270.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="variants" data-station-lines="validacion" data-station-label="RefSeq Clades 1-5+C" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+</g>
+<g class="nf-metro-station-group" data-node-id="vcf_out" data-node-cx="1224.6" data-node-cy="208.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1218.625" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="vcf_out" data-station-lines="validacion" data-station-label="dnadiff &amp; NucDiff" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+<g data-station-id="vcf_out">
+<path d="M1239.125,188.8 L1261.625,188.8 L1271.625,198.8 L1271.625,226.3 Q1271.625,228.8,1269.125,228.8 L1239.125,228.8 Q1236.625,228.8,1236.625,226.3 L1236.625,191.3 Q1236.625,188.8,1239.125,188.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1261.625,188.8 L1261.625,198.8 L1271.625,198.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1261.625,188.8 L1261.625,198.8 L1271.625,198.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1236.625" y="207.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1254.125" y="214.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">VCF</text>
+<text x="1254.125" y="232.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Variants</text>
+<path d="M1286.025,188.8 L1308.525,188.8 L1318.525,198.8 L1318.525,226.3 Q1318.525,228.8,1316.025,228.8 L1286.025,228.8 Q1283.525,228.8,1283.525,226.3 L1283.525,191.3 Q1283.525,188.8,1286.025,188.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1308.525,188.8 L1308.525,198.8 L1318.525,198.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1308.525,188.8 L1308.525,198.8 L1318.525,198.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1283.525" y="207.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1301.025" y="214.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="1301.025" y="232.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Variants</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="host_bam" data-node-cx="1224.6" data-node-cy="276.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1218.625" y="270.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="host_bam" data-station-lines="validacion" data-station-label="HOST_MAPPING optional" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+<g data-station-id="host_bam">
+<path d="M1239.125,256.8 L1261.625,256.8 L1271.625,266.8 L1271.625,294.3 Q1271.625,296.8,1269.125,296.8 L1239.125,296.8 Q1236.625,296.8,1236.625,294.3 L1236.625,259.3 Q1236.625,256.8,1239.125,256.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1261.625,256.8 L1261.625,266.8 L1271.625,266.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1261.625,256.8 L1261.625,266.8 L1271.625,266.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1236.625" y="275.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1254.125" y="282.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">BAM</text>
+<text x="1254.125" y="300.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Host</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="final_report" data-node-cx="1224.6" data-node-cy="344.8" data-node-r="6.0" data-node-groups="validacion" data-node-region="stage6" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1218.625" y="338.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="final_report" data-station-lines="validacion" data-station-label="GENERATE_FINAL_REPORT" data-section-id="stage6" data-section-name="Stage 6: Coverage, Comparative Genomics &amp; Report" />
+<g data-station-id="final_report">
+<path d="M1239.125,324.8 L1261.625,324.8 L1271.625,334.8 L1271.625,362.3 Q1271.625,364.8,1269.125,364.8 L1239.125,364.8 Q1236.625,364.8,1236.625,362.3 L1236.625,327.3 Q1236.625,324.8,1239.125,324.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1261.625,324.8 L1261.625,334.8 L1271.625,334.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1261.625,324.8 L1261.625,334.8 L1271.625,334.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1236.625" y="343.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1254.125" y="350.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">PDF</text>
+<text x="1254.125" y="368.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Report</text>
+<path d="M1278.125,324.8 L1300.625,324.8 L1310.625,334.8 L1310.625,362.3 Q1310.625,364.8,1308.125,364.8 L1278.125,364.8 Q1275.625,364.8,1275.625,362.3 L1275.625,327.3 Q1275.625,324.8,1278.125,324.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1300.625,324.8 L1300.625,334.8 L1310.625,334.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1300.625,324.8 L1300.625,334.8 L1310.625,334.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1275.625" y="343.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1293.125" y="350.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TXT</text>
+<text x="1293.125" y="368.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Report</text>
+</g>
+</g>
+<text x="712.375" y="190.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Depth -Q10 &amp; -F2308</text>
+<text x="712.375" y="190.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="depth_map" class="nf-metro-station-label">Depth -Q10 &amp; -F2308</text>
+<text x="255.0" y="283.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">ROTATE_ASSEMBLY trnF</text>
+<text x="255.0" y="283.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="rotate_trnf" class="nf-metro-station-label">ROTATE_ASSEMBLY trnF</text>
+<text x="939.25" y="219.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">gbdraw &amp; Stats</text>
+<text x="939.25" y="219.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="gbdraw" class="nf-metro-station-label">gbdraw &amp; Stats</text>
+<text x="939.25" y="287.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">RefSeq Clades 1-5+C</text>
+<text x="939.25" y="287.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="variants" class="nf-metro-station-label">RefSeq Clades 1-5+C</text>
+<text x="408.5" y="190.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">CHECK_GENE_ORDER</text>
+<text x="408.5" y="190.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="synteny" class="nf-metro-station-label">CHECK_GENE_ORDER</text>
+<rect x="20.0" y="420.0" width="445.0" height="72.0" rx="6" ry="6" fill="rgba(0, 0, 0, 0.3)" class="nf-metro-legend-bg" />
+<path d="M32.0,444.0 L56.0,444.0" stroke="#E91E63" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="68.0" y="444.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">trnF Rotation, Dual Comparison &amp; Synteny</text>
+<path d="M32.0,468.0 L56.0,468.0" stroke="#00BCD4" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="68.0" y="468.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Coverage, Comparative Genomics &amp; Report</text>
+<text x="1376.0" y="508.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v2.1.0</text>
+</svg>
