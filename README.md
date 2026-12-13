@@ -13,32 +13,41 @@
 
 ## Español
 
+### Índice
+
+1. [Descripción General, Artículo Base y Alcance](#es-descripcion)
+2. [Red de Tránsito y Diagramas del Pipeline](#es-diagramas)
+3. [Requisitos, Instalación y Descarga Automática](#es-requisitos)
+4. [Formato de la Tabla de Muestras (`config/samples.tsv`)](#es-muestras)
+5. [Uso Rápido y Perfiles de Ejecución](#es-uso)
+6. [Referencia Completa de Parámetros y Ensambladores en Autocycler](#es-parametros)
+7. [Arquitectura del Repositorio y Entregables](#es-arquitectura)
+8. [Notas Metodológicas y Control de Calidad](#es-metodologia)
+
+<a id="es-descripcion"></a>
 ### 1. Descripción General
 
-**`mito_nextflow` v1.1.0** es un pipeline modular en **Nextflow DSL2** diseñado para el ensamblaje *de novo*, filtrado topológico (unipartito y multipartito), pulido neuronal, anotación funcional dual, curación de homopolímeros guiada por BAM, rotación orientada (`trnF`), análisis de sintenia, genómica comparada y generación de reportes consolidados de genomas mitocondriales (*mitogenomas*) a partir de lecturas largas (**Oxford Nanopore** y **PacBio HiFi/CLR**).
+**`mito_nextflow` v1.1.0** es un pipeline modular en **Nextflow DSL2** para el ensamblaje *de novo*, curación, anotación funcional dual, análisis comparativo y generación de reportes consolidados de genomas mitocondriales (*mitogenomas*) a partir de lecturas largas (**Oxford Nanopore** y **PacBio HiFi/CLR**).
+
+> **Artículo base y alcance taxonómico**:
+> Este flujo de trabajo está basado en **Macchiaroli, N., Baricalla, A. A., Fernandez-Shanahan, T., Ingravidi, M. L., Sananez, I., Arce, L. F., Franchini, G., & Kamenetzky, L. (2026)**, *Genome skimming reveals a multipartite mitochondrial genome in the parasitic nematode Dioctophyme renale*, **BMC Genomics**, DOI: [`10.1186/s12864-026-13332-3`](https://link.springer.com/article/10.1186/s12864-026-13332-3).
+> Ha sido **testeado extensivamente en genomas mitocondriales de nematodos** (unipartitos y multipartitos), pero está diseñado para funcionar en **metazoos** en general. Otros grupos de metazoos o eucariotas serán evaluados en futuras revisiones; la lógica para **plástidos de plantas** debería ser similar, aunque aún no ha sido testeada.
 
 ### Características Principales (`v1.1.0`)
 
-1. **Preflight estrictamente gateado**: `CHECK_SIFS` (omitido en `-profile docker`) verifica los 18 contenedores `.sif` y la base `Metazoa_RefSeq235` antes de lanzar `VALIDATE_INPUTS`, que a su vez bloquea el parseo de muestras hasta confirmar integridad de `samples.tsv`, identificadores únicos y disponibilidad de bases DIAMOND.
-2. **Captura mitocondrial de alta sensibilidad (`DIAMOND`)**: `DIAMOND_BLASTX` (`--long-reads`, `gzip -cdf`, código genético maestro `params.genetic_code = 5`) seguido de `FILTER_DIAMOND` (normalización de calidad Phred=0 a Q40 mediante `convert_to_fastq.py`) y diagnóstico visual (`ANALYZE_DIAMOND_HITS`: boxplot de identidad, UpSet plot y conteo de PCGs por lectura).
-3. **Ensamblaje *de novo* flexible y filtrado topológico inteligente**:
-   - **Autocycler** (ensamblador por defecto) con 4 suites empíricas optimizadas por tecnología (`necat` purgado) y particionado dinámico de profundidad (`autocycler_subsample_depth = 25`, `autocycler_min_reads_subset = 15`), además de soporte directo para **Hifiasm** (`-l 0`) y **Flye** (solapamiento dinámico N90 acotado a `[1000, 10000]` bp).
-   - `MINIMAP2_SELF_ALIGNMENT` (`-P -N 50`) + `DIAMOND_ALIGN_ASSEMBLY` (`--long-reads -k 0`) alimentan a **`FILTER_ASSEMBLY`**, que clasifica mitogenomas **unipartitos** vs **multipartitos**, genera `assembly_topology.json` y alimenta el análisis de grafo `RUN_BANDAGE_INFO` (`filtered_assembly/bandage_info.txt`).
-4. **Pulido, anotación preliminar y curación de homopolímeros asistida por BAM**:
-   - Pulido condicional `MEDAKA_POLISH` (modo `cascade`: HAC → SUP).
-   - Anotación preliminar dual con **MITOS2** (`Metazoa_RefSeq235`, paralelo multi-contig) y/o **MitoFinder** (multi-contig, sin intrones).
-   - `CORRECT_HOMOPOLYMER_FRAMESHIFTS` evalúa pileup real de lecturas en BAM (`--min-indel-frac`, `min_homopolymer_len = 3`, `min_read_depth = 5`), soporta contigs multipartitos y hebra negativa (complemento reverso) y emite VCFv4.2. Si `count > 0`, dispara automáticamente la re-anotación sincronizada (`ANNOTATE_CURATED_ASSEMBLY` y/o `ANNOTATE_MITOFINDER_CURATED`).
-5. **Rotación orientada a `trnF` (tRNA-Phe) con preservación multipartita**:
-   - En genomas **unipartitos**, `ROTATE_ASSEMBLY` rota y desplaza FASTA, BED, GFF3 y GenBank para iniciar en **`trnF` (`+`)**.
-   - En genomas **multipartitos**, rota **únicamente** el contig que porta `trnF` (o el gen configurado en `params.rotation_gene`) y **no rota los contigs restantes**.
-   - Emite `${meta.id}_rotation_info.json` y `${meta.id}_peptides.fasta`.
-6. **Comparación dual, sintenia, profundidad, visualización y genómica comparada**:
-   - `COMPARE_ANNOTATIONS` (MITOS2 vs MitoFinder vs RefSeq) y `CHECK_GENE_ORDER` (sintenia relativa a `trnF`).
-   - Profundidad filtrada por MAPQ (`CALCULATE_DEPTH -Q 10`, fallback `-Q 0`) y conteo estricto de lecturas primarias (`COUNT_MAPPED_READS`: `samtools view -F 2308`).
-   - Mapa circular `GBDRAW_PLOT` (PNG 3× + SVG), comparación contra RefSeq (`minimap2 --MD`, `dnadiff` y `NucDiff`) con soporte para **Clados 1–5 y Clado C** (*Plectus aquatilis*, `KX017524.1`), rama diagnóstica opcional de mapeo al mitogenoma del hospedador (`host_mapping/`) y reporte final consolidado TXT/PDF (`GENERATE_FINAL_REPORT`).
+1. **Ejecución automática, autocontenida y reanudable (`Nextflow DSL2`)**: preparado para ejecutarse de extremo a extremo de manera automática, descargando los programas (contenedores Singularity, Apptainer o Docker) y bases de datos sin requerir instalaciones manuales en el sistema operativo. Además, permite **reanudar una corrida exactamente desde el último paso completado** mediante `-resume` ante interrupciones o ajustes de parámetros.
+2. **Validación previa y captura mitocondrial (`DIAMOND`)**: verifica automáticamente contenedores, bases y tabla de muestras antes de iniciar; luego enriquece las lecturas mitocondriales a partir de archivos locales o accesiones públicas de ENA/SRA y genera diagnósticos de calidad pre y post filtrado.
+3. **Ensamblaje *de novo* consenso y detección de arquitectura unipartita o multipartita**: utiliza **Autocycler** como ensamblador principal (con soporte alternativo para **Hifiasm** y **Flye**), evalúa la topología circular y el contenido génico de cada contig, retiene tanto mitogenomas unipartitos como minicírculos multipartitos e inspecciona los grafos con **Bandage**.
+4. **Pulido neuronal y curación de homopolímeros guiada por lecturas**: aplica pulido opcional con **Medaka** y corrige errores de homopolímeros en genes codificantes únicamente cuando existe evidencia real de lecturas en el alineamiento BAM, re-anotando automáticamente el genoma si se aplican cambios.
+5. **Anotación dual complementaria y rotación orientada a `trnF`**:
+   - **MITOS2**: anotación ***de novo*** basada en una base de datos de múltiples referencias (`Metazoa_RefSeq235`, perfiles proteicos y modelos de covarianza de ARN).
+   - **MitoFinder**: anotación **basada en referencia** utilizando un mitogenoma de referencia en formato GenBank.
+   - **Rotación (`trnF`)**: en genomas unipartitos orienta el cromosoma iniciando en `trnF` (tRNA-Phe); en genomas multipartitos rota únicamente el contig objetivo sin alterar los contigs restantes.
+6. **Cobertura, visualización, genómica comparada y reporte ejecutivo**: calcula perfiles de profundidad, genera mapas circulares de publicación (`gbdraw`), compara anotaciones y variantes contra referencias de NCBI (`minimap2`, `dnadiff`, `NucDiff`), incluye mapeo diagnóstico opcional al mitogenoma del hospedador y compila un reporte final consolidado en TXT y PDF.
 
 ---
 
+<a id="es-diagramas"></a>
 ### 2. Red de Tránsito y Diagramas del Pipeline
 
 #### Vista Global del Proceso Completo (Etapas 1 a 6)
@@ -70,7 +79,7 @@
 
 ##### Recorrido 3 — Etapas 5 y 6: Rotación `trnF`, Comparación Dual, Cobertura, Genómica y Reporte
 
-![Recorrido 3: Etapas 5 y 6](docs/images/mito_metro_etapa_5_6.svg)
+![Recorrido 3: Etapas 5 y 6](docs/images/mito_metro_stage_5_6.svg)
 
 #### Diagrama Resumido del DAG (`main.nf` v1.1.0)
 
@@ -88,6 +97,7 @@ flowchart LR
 
 ---
 
+<a id="es-requisitos"></a>
 ### 3. Requisitos e Instalación
 
 - **Nextflow**: versión **`>= 24.04.0`** (verificado con Nextflow `25.10.3`).
@@ -132,6 +142,7 @@ cp config/samples.example.tsv config/samples.tsv
 
 ---
 
+<a id="es-muestras"></a>
 ### 4. Formato de la Tabla de Muestras (`config/samples.tsv`)
 
 Archivo separado por tabuladores (`TSV`). Las líneas vacías o que comienzan con `#` se ignoran. Los valores vacíos o tokens `-`, `NA`, `NaN`, `none`, `null` se normalizan como ausentes.
@@ -162,6 +173,7 @@ Archivo separado por tabuladores (`TSV`). Las líneas vacías o que comienzan co
 
 ---
 
+<a id="es-uso"></a>
 ### 5. Uso Rápido y Perfiles de Ejecución
 
 ```bash
@@ -194,6 +206,7 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 
 ---
 
+<a id="es-parametros"></a>
 ### 6. Referencia Completa de Parámetros (`nextflow.config` v1.1.0)
 
 | Parámetro | Valor por Defecto | Descripción |
@@ -207,13 +220,13 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 | `autocycler_subsample_depth` | `25` | Profundidad objetivo por subconjunto en Autocycler |
 | `autocycler_min_reads_subset` | `15` | Mínimo de lecturas por subconjunto en Autocycler |
 | `autocycler_max_contigs` | `250` | Límite máximo de contigs aceptados por Autocycler |
-| `autocycler_assemblers` | `null` | Override global (`null` selecciona suite empírica por tecnología, sin `necat`) |
+| `autocycler_assemblers` | `null` | Lista explícita de ensambladores (`null` aplica la combinación recomendada según tipo de dato) |
 | `assembly_filter_mode` | `auto` | Modo de filtrado: `auto`, `circular_only`, `diamond_genes`, `unipartite`, `multipartite`, `all` |
 | `min_circle_len` | `800` | Longitud mínima (bp) para retener minicírculos |
 | `min_genes_linear` | `1` | Mínimo de PCGs para retener contigs lineales |
 | `polishing` | `true` | Activa `MEDAKA_POLISH` |
 | `medaka_mode` | `cascade` | `cascade` (HAC → SUP), `sup`, `hac` o `single` |
-| `annotator` | `both` | Motor de anotación: `both`, `mitos` o `mitofinder` |
+| `annotator` | `both` | Motor de anotación: `both`, `mitos` (*de novo* multi-referencia) o `mitofinder` (basado en referencia) |
 | `rotation_annotator` | `mitos` | Fuente primaria si `annotator="both"`: `mitos` o `mitofinder` |
 | `mitofinder_sif` | `null` | Ruta opcional personalizada al SIF de MitoFinder (`null` → `mitohifi-ont.sif`) |
 | `genetic_code` | `5` | Código genético maestro (`5` Invertebrados, `2` Vertebrados); heredado por DIAMOND y MITOS2 |
@@ -233,14 +246,20 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 | `max_cpus` / `max_memory` / `max_time` | CPUs host / `64.GB` / `72.h` | Límites globales; los procesos pesados acotan CPUs (`Math.min(16, max_cpus)` o `Math.min(8, max_cpus)`) |
 | `clean_work` | `false` | Limpieza del subdirectorio de trabajo dedicado si la corrida termina con éxito |
 
-> **Suites empíricas de Autocycler (`autocycler_assemblers = null`)**:
-> - **PacBio HiFi**: `myloasm,flye,miniasm,raven`
-> - **ONT HQ**: `miniasm,hifiasm,flye,redbean`
-> - **ONT raw**: `miniasm,raven,canu`
-> - **PacBio raw**: `flye,raven,canu,redbean`
+#### Ensambladores en Autocycler y Sugerencias por Tipo de Dato
+
+**Autocycler** puede ejecutarse combinando **todos los ensambladores** incluidos en el contenedor mediante `--autocycler_assemblers`:
+`canu`, `flye`, `hifiasm`, `ilesta`, `lja`, `metamdbg`, `miniasm`, `myloasm`, `nextdenovo`, `plassembler`, `raven`, `redbean`.
+
+Para **acortar tiempos de cómputo manteniendo alta calidad de consenso**, cuando `autocycler_assemblers = null` (valor por defecto), el pipeline selecciona automáticamente una de las siguientes **combinaciones testeadas según el tipo de dato**:
+- **PacBio HiFi**: `myloasm,flye,miniasm,raven`
+- **ONT HQ (Q20+ / R10)**: `miniasm,hifiasm,flye,redbean`
+- **ONT raw (R9)**: `miniasm,raven,canu`
+- **PacBio raw (CLR)**: `flye,raven,canu,redbean`
 
 ---
 
+<a id="es-arquitectura"></a>
 ### 7. Arquitectura del Repositorio y Entregables
 
 #### Estructura del Proyecto
@@ -289,6 +308,7 @@ mito_nextflow/
 
 ---
 
+<a id="es-metodologia"></a>
 ### 8. Notas Metodológicas y Control de Calidad
 
 - **Cálculo de profundidad y cobertura**: para evitar sesgos de alineamientos suplementarios (`0x800`) o secundarios (`0x100`), `COUNT_MAPPED_READS` filtra con `samtools view -F 2308`, mientras que `CALCULATE_DEPTH` usa calidad de mapeo `MAPQ >= 10` (`-Q 10`, con fallback automático `-Q 0` si el perfil filtrado resulta nulo).
@@ -307,32 +327,41 @@ mito_nextflow/
 
 ## English
 
+### Table of Contents
+
+1. [Overview, Reference Paper & Taxonomic Scope](#en-overview)
+2. [Pipeline Transit Network & Diagrams](#en-diagrams)
+3. [Requirements, Installation & Automatic Downloads](#en-requirements)
+4. [Sample Sheet Format (`config/samples.tsv`)](#en-samples)
+5. [Quick Start & Execution Profiles](#en-quickstart)
+6. [Complete Parameter Reference & Autocycler Assemblers](#en-parameters)
+7. [Repository Layout & Deliverables](#en-layout)
+8. [Methodological Notes & Quality Control](#en-methodology)
+
+<a id="en-overview"></a>
 ### 1. Overview
 
-**`mito_nextflow` v1.1.0** is a modular **Nextflow DSL2** pipeline for *de novo* assembly, topological filtering (unipartite & multipartite), neural consensus polishing, dual functional annotation, BAM-guided homopolymer frameshift curation, oriented rotation (`trnF`), synteny assessment, comparative genomics, and consolidated reporting of mitochondrial genomes (*mitogenomes*) from long-read sequencing data (**Oxford Nanopore** and **PacBio HiFi/CLR**).
+**`mito_nextflow` v1.1.0** is a modular **Nextflow DSL2** pipeline for *de novo* assembly, curation, dual functional annotation, comparative genomics, and consolidated reporting of mitochondrial genomes (*mitogenomes*) from long-read sequencing data (**Oxford Nanopore** and **PacBio HiFi/CLR**).
+
+> **Reference paper & taxonomic scope**:
+> This workflow is based on **Macchiaroli, N., Baricalla, A. A., Fernandez-Shanahan, T., Ingravidi, M. L., Sananez, I., Arce, L. F., Franchini, G., & Kamenetzky, L. (2026)**, *Genome skimming reveals a multipartite mitochondrial genome in the parasitic nematode Dioctophyme renale*, **BMC Genomics**, DOI: [`10.1186/s12864-026-13332-3`](https://link.springer.com/article/10.1186/s12864-026-13332-3).
+> It has been **extensively tested on nematode mitochondrial genomes** (both unipartite and multipartite) and is designed to work across **metazoans** in general. Other metazoan or eukaryotic lineages will be evaluated in future revisions; the overall logic for **plant plastids** should be similar, although it has not yet been tested.
 
 ### Key Features (`v1.1.0`)
 
-1. **Strictly Gated Preflight**: `CHECK_SIFS` (skipped under `-profile docker`) verifies all 18 `.sif` containers and the `Metazoa_RefSeq235` database before running `VALIDATE_INPUTS`, which gates sample parsing until `samples.tsv`, unique `sample_id`s, and DIAMOND databases pass validation.
-2. **High-Sensitivity Mitochondrial Capture (`DIAMOND`)**: `DIAMOND_BLASTX` (`--long-reads`, `gzip -cdf`, master genetic code `params.genetic_code = 5`) followed by `FILTER_DIAMOND` (Phred=0 → Q40 normalization via `convert_to_fastq.py`) and visual diagnostics (`ANALYZE_DIAMOND_HITS`: identity boxplot, UpSet plot, and per-read PCG counts).
-3. **Flexible *De Novo* Assembly & Topological Filtering**:
-   - **Autocycler** (default) with 4 empirical technology-specific suites (`necat` purged) and dynamic depth partitioning (`autocycler_subsample_depth = 25`, `autocycler_min_reads_subset = 15`), plus direct support for **Hifiasm** (`-l 0`) and **Flye** (N90 dynamic overlap clamped to `[1000, 10000]` bp).
-   - `MINIMAP2_SELF_ALIGNMENT` (`-P -N 50`) + `DIAMOND_ALIGN_ASSEMBLY` (`--long-reads -k 0`) feed **`FILTER_ASSEMBLY`**, which classifies **unipartite** vs **multipartite** assemblies, writes `assembly_topology.json`, and feeds `RUN_BANDAGE_INFO` (`filtered_assembly/bandage_info.txt`).
-4. **Polishing, Preliminary Annotation & BAM-Guided Homopolymer Curation**:
-   - Conditional `MEDAKA_POLISH` (`cascade` mode: HAC → SUP).
-   - Preliminary dual annotation via **MITOS2** (`Metazoa_RefSeq235`, parallel multi-contig) and/or **MitoFinder** (multi-contig, intronless).
-   - `CORRECT_HOMOPOLYMER_FRAMESHIFTS` evaluates real BAM read pileup evidence (`--min-indel-frac`, `min_homopolymer_len = 3`, `min_read_depth = 5`), supports multipartite genomes and minus-strand reverse-complement bases, and exports VCFv4.2. Whenever `count > 0`, it automatically triggers synchronized re-annotation (`ANNOTATE_CURATED_ASSEMBLY` and/or `ANNOTATE_MITOFINDER_CURATED`).
-5. **Oriented `trnF` (tRNA-Phe) Rotation with Multipartite Preservation**:
-   - For **unipartite** genomes, `ROTATE_ASSEMBLY` rotates and shifts FASTA, BED, GFF3, and GenBank coordinates to start at **`trnF` (`+`)**.
-   - For **multipartite** genomes, it rotates **only** the contig carrying `trnF` (or `params.rotation_gene`) and leaves all other contigs unrotated.
-   - Emits `${meta.id}_rotation_info.json` and `${meta.id}_peptides.fasta`.
-6. **Dual Comparison, Synteny, Depth Profiling, Visualization & Comparative Genomics**:
-   - `COMPARE_ANNOTATIONS` (MITOS2 vs MitoFinder vs RefSeq) and `CHECK_GENE_ORDER` (synteny relative to `trnF`).
-   - MAPQ-filtered depth (`CALCULATE_DEPTH -Q 10`, fallback `-Q 0`) and strict primary-read counting (`COUNT_MAPPED_READS`: `samtools view -F 2308`).
-   - Publication-grade circular map via `GBDRAW_PLOT` (3× PNG + SVG), RefSeq comparison (`minimap2 --MD`, `dnadiff`, `NucDiff`) covering **Clades 1–5 and Clade C** (*Plectus aquatilis*, `KX017524.1`), optional diagnostic host mitogenome mapping (`host_mapping/`), and consolidated TXT/PDF reporting (`GENERATE_FINAL_REPORT`).
+1. **Automated, self-contained & resumable execution (`Nextflow DSL2`)**: designed for end-to-end automated execution with automatic download of software containers (Singularity, Apptainer, or Docker) and reference databases—requiring no manual bioinformatics installs on the host OS—and full **checkpoint resumption (`-resume`)** from the last completed step.
+2. **Preflight validation & mitochondrial read capture (`DIAMOND`)**: verifies containers, databases, and input sheets before starting, enriches mitochondrial reads from local FASTQs or public ENA/SRA accessions, and reports pre- vs post-filtering QC metrics.
+3. **Consensus *de novo* assembly & unipartite/multipartite topology filtering**: uses **Autocycler** as default consensus assembler (with **Hifiasm** and **Flye** alternatives), evaluates circularity and mitochondrial gene content to retain both unipartite chromosomes and multipartite minicircles, and inspects assembly graphs with **Bandage**.
+4. **Neural polishing & read-backed homopolymer curation**: applies optional **Medaka** consensus polishing and repairs homopolymer frameshifts in coding genes only when supported by real read evidence in the BAM pileup, automatically re-annotating whenever edits are applied.
+5. **Complementary dual annotation & `trnF`-oriented rotation**:
+   - **MITOS2**: ***de novo* annotation** backed by a multi-reference database (`Metazoa_RefSeq235`, protein profiles and RNA covariance models).
+   - **MitoFinder**: **reference-based annotation** guided by a GenBank reference mitogenome.
+   - **Rotation (`trnF`)**: rotates unipartite chromosomes to start at `trnF` (tRNA-Phe); in multipartite genomes, rotates only the target contig while leaving all remaining contigs untouched.
+6. **Coverage, publication plots, comparative genomics & executive report**: computes depth profiles, generates publication-ready circular maps (`gbdraw`), compares annotations and variants against NCBI references (`minimap2`, `dnadiff`, `NucDiff`), supports optional diagnostic host mitogenome mapping, and compiles a consolidated TXT/PDF report.
 
 ---
 
+<a id="en-diagrams"></a>
 ### 2. Pipeline Transit Network & Diagrams
 
 #### Full Pipeline View (Stages 1 to 6)
@@ -382,6 +411,7 @@ flowchart LR
 
 ---
 
+<a id="en-requirements"></a>
 ### 3. Requirements & Installation
 
 - **Nextflow**: version **`>= 24.04.0`** (verified on Nextflow `25.10.3`).
@@ -426,6 +456,7 @@ cp config/samples.example.tsv config/samples.tsv
 
 ---
 
+<a id="en-samples"></a>
 ### 4. Sample Sheet Format (`config/samples.tsv`)
 
 Tab-separated file (`TSV`). Blank lines and `#`-commented lines are skipped. Tokens `-`, `NA`, `NaN`, `none`, and `null` are normalized to empty values.
@@ -456,6 +487,7 @@ Tab-separated file (`TSV`). Blank lines and `#`-commented lines are skipped. Tok
 
 ---
 
+<a id="en-quickstart"></a>
 ### 5. Quick Start & Execution Profiles
 
 ```bash
@@ -488,6 +520,7 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 
 ---
 
+<a id="en-parameters"></a>
 ### 6. Complete Parameter Reference (`nextflow.config` v1.1.0)
 
 | Parameter | Default Value | Description |
@@ -501,13 +534,13 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 | `autocycler_subsample_depth` | `25` | Target coverage per Autocycler read subset |
 | `autocycler_min_reads_subset` | `15` | Minimum reads per Autocycler subset |
 | `autocycler_max_contigs` | `250` | Maximum contigs accepted by Autocycler |
-| `autocycler_assemblers` | `null` | Explicit global override (`null` selects technology-specific suite, no `necat`) |
+| `autocycler_assemblers` | `null` | Explicit assembler list (`null` selects the recommended combination for each read type) |
 | `assembly_filter_mode` | `auto` | Filter mode: `auto`, `circular_only`, `diamond_genes`, `unipartite`, `multipartite`, `all` |
 | `min_circle_len` | `800` | Minimum length (bp) for retaining minicircles |
 | `min_genes_linear` | `1` | Minimum PCGs required to retain linear contigs |
 | `polishing` | `true` | Enable `MEDAKA_POLISH` |
 | `medaka_mode` | `cascade` | `cascade` (HAC → SUP), `sup`, `hac`, or `single` |
-| `annotator` | `both` | Annotation engine: `both`, `mitos`, or `mitofinder` |
+| `annotator` | `both` | Annotation engine: `both`, `mitos` (*de novo* multi-reference), or `mitofinder` (reference-based) |
 | `rotation_annotator` | `mitos` | Primary source when `annotator="both"`: `mitos` or `mitofinder` |
 | `mitofinder_sif` | `null` | Optional custom MitoFinder SIF path (`null` → `mitohifi-ont.sif`) |
 | `genetic_code` | `5` | Master genetic code (`5` Invertebrate, `2` Vertebrate); inherited by DIAMOND and MITOS2 |
@@ -527,14 +560,20 @@ nextflow run main.nf --assembler hifiasm --polishing false --correct_homopolymer
 | `max_cpus` / `max_memory` / `max_time` | Host CPUs / `64.GB` / `72.h` | Global caps; heavy steps bound threads (`Math.min(16, max_cpus)` or `Math.min(8, max_cpus)`) |
 | `clean_work` | `false` | Delete dedicated run work subdirectory on clean completion |
 
-> **Autocycler empirical suites (`autocycler_assemblers = null`)**:
-> - **PacBio HiFi**: `myloasm,flye,miniasm,raven`
-> - **ONT HQ**: `miniasm,hifiasm,flye,redbean`
-> - **ONT raw**: `miniasm,raven,canu`
-> - **PacBio raw**: `flye,raven,canu,redbean`
+#### Autocycler Assemblers & Tested Read-Type Suggestions
+
+**Autocycler** can run with **all assemblers** included in the container via `--autocycler_assemblers`:
+`canu`, `flye`, `hifiasm`, `ilesta`, `lja`, `metamdbg`, `miniasm`, `myloasm`, `nextdenovo`, `plassembler`, `raven`, `redbean`.
+
+To **shorten runtimes while preserving high consensus accuracy**, when `autocycler_assemblers = null` (default), the pipeline automatically selects one of the following **tested combinations by read type**:
+- **PacBio HiFi**: `myloasm,flye,miniasm,raven`
+- **ONT HQ (Q20+ / R10)**: `miniasm,hifiasm,flye,redbean`
+- **ONT raw (R9)**: `miniasm,raven,canu`
+- **PacBio raw (CLR)**: `flye,raven,canu,redbean`
 
 ---
 
+<a id="en-layout"></a>
 ### 7. Repository Layout & Deliverables
 
 #### Repository Structure
@@ -583,6 +622,7 @@ mito_nextflow/
 
 ---
 
+<a id="en-methodology"></a>
 ### 8. Methodological Notes & Quality Control
 
 - **Depth & read-count rigor**: to avoid double-counting supplementary (`0x800`) or secondary (`0x100`) alignments, `COUNT_MAPPED_READS` uses `samtools view -F 2308`, while `CALCULATE_DEPTH` enforces `MAPQ >= 10` (`-Q 10`, with automatic fallback to `-Q 0` if filtered coverage is empty).
