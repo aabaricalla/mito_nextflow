@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1435" height="448" viewBox="0 0 1435 448" style="color-scheme: light dark">
+<defs>
+</defs>
+<metadata id="diagram-manifest" data-schema-version="1.0"><![CDATA[{"groups":[{"color":"#4CAF50","id":"ensamble","label":"De Novo Assembly & Topological Filter"},{"color":"#9C27B0","id":"curacion","label":"Polishing, Prelim Annotation & BAM Curation"}],"height":448,"match":{"flags":"i","target":"fqProcessName","type":"regex"},"nodes":[{"groups":["ensamble"],"h":12.0,"id":"input_reads","label":"MT Reads","patterns":[],"r":6.0,"region":"stage3","rx":6.0,"w":12.0,"x":80.0,"y":204.0},{"groups":["ensamble"],"h":12.0,"id":"assemble","label":"Autocycler / Hifiasm / Flye","patterns":[],"r":6.0,"region":"stage3","rx":6.0,"w":12.0,"x":190.9,"y":204.0},{"groups":["ensamble"],"h":12.0,"id":"self_align","label":"Minimap2 Self & DIAMOND","patterns":[],"r":6.0,"region":"stage3","rx":6.0,"w":12.0,"x":301.8,"y":204.0},{"groups":["ensamble"],"h":12.0,"id":"topology_out","label":"FILTER_ASSEMBLY Uni/Multi","patterns":[],"r":6.0,"region":"stage3","rx":6.0,"w":12.0,"x":412.6,"y":204.0},{"groups":["ensamble"],"h":12.0,"id":"bandage_out","label":"Bandage & Circularize","patterns":[],"r":6.0,"region":"stage3","rx":6.0,"w":12.0,"x":482.6,"y":136.0},{"groups":["curacion","ensamble"],"h":16.8,"id":"medaka_polish","label":"Medaka HAC->SUP","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":743.1,"y":206.4},{"groups":["curacion"],"h":12.0,"id":"prelim_annot","label":"MITOS2 / MitoFinder","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":854.0,"y":208.8},{"groups":["curacion"],"h":12.0,"id":"map_draft","label":"MAP_DRAFT & BAM","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":964.9,"y":208.8},{"groups":["curacion"],"h":12.0,"id":"homopolymer","label":"CORRECT_HOMOPOLYMER","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":1075.8,"y":208.8},{"groups":["curacion"],"h":12.0,"id":"curation_table","label":"Indels & VCFv4.2","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":1253.2,"y":208.8},{"groups":["curacion"],"h":12.0,"id":"curated_annot","label":"Re-annotation count>0","patterns":[],"r":6.0,"region":"stage4","rx":6.0,"w":12.0,"x":1253.2,"y":276.8}],"regions":[{"id":"stage3","label":"Stage 3: De Novo Assembly & Topological Filter"},{"id":"stage4","label":"Stage 4: Polishing, Prelim Annotation & BAM Curation"}],"title":"mito_nextflow v1.1.0: Route 2 (Stages 3 & 4)","version":"1.0","width":1435}]]></metadata>
+<style>.nf-metro-bg { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }
+.nf-metro-title { fill: var(--nfm-map-title-color, light-dark(#111111, #ffffff)); }
+.nf-metro-station-label { fill: var(--nfm-map-label-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-section-box { fill: var(--nfm-map-section-fill, light-dark(#ededed, #373737)); stroke: var(--nfm-map-section-stroke, light-dark(#e6e6e6, #595959)); }
+.nf-metro-section-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-label { fill: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-group-underline { stroke: var(--nfm-map-section-label-color, light-dark(#666666, #c8c8c8)); }
+.nf-metro-legend-bg { fill: var(--nfm-map-legend-bg, light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.3))); }
+.nf-metro-legend-text { fill: var(--nfm-map-legend-text-color, light-dark(#333333, #e0e0e0)); }
+.nf-metro-marker-stroke { stroke: var(--nfm-map-marker-stroke, light-dark(#333333, #f0f0f0)); }
+.nf-metro-label-halo { fill: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); stroke: var(--nfm-map-bg, light-dark(#f5f5f5, #2b2b2b)); }</style>
+<rect x="0" y="0" width="1435" height="448" fill="#2b2b2b" class="nf-metro-bg" />
+<text x="60.0" y="30.0" font-size="30.0" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" class="nf-metro-title">mito_nextflow v1.1.0: Route 2 (Stages 3 &amp; 4)</text>
+<rect x="15.0" y="86.0" width="589.75" height="168.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="stage3" data-section-lines="ensamble" />
+<circle cx="26.0" cy="71.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="stage3" />
+<text x="26.0" y="71.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="stage3">3</text>
+<text x="42.0" y="71.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="stage3">Stage 3: De Novo Assembly &amp; Topological Filter</text>
+<rect x="654.75" y="154.0" width="720.525" height="168.0" rx="8" ry="8" fill="#373737" stroke="#595959" stroke-width="1.0" class="nf-metro-section-box" data-section-id="stage4" data-section-lines="curacion,ensamble" />
+<circle cx="665.75" cy="139.0" r="11" fill="#333333" class="nf-metro-section-num-circle" data-section-id="stage4" />
+<text x="665.75" y="139.0" font-size="12" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em" data-section-id="stage4">4</text>
+<text x="681.75" y="139.0" font-size="20.0" fill="#c8c8c8" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" dy="0.3em" class="nf-metro-section-label" data-section-id="stage4">Stage 4: Polishing, Prelim Annotation &amp; BAM Curation</text>
+<path d="M743.125,208.8 L854.0,208.8" stroke="#9C27B0" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-curacion" data-line-id="curacion" />
+<path d="M854.0,208.8 L964.875,208.8" stroke="#9C27B0" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-curacion" data-line-id="curacion" />
+<path d="M964.875,208.8 L1075.75,208.8" stroke="#9C27B0" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-curacion" data-line-id="curacion" />
+<path d="M1075.75,208.8 L1253.15,208.8" stroke="#9C27B0" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-curacion" data-line-id="curacion" />
+<path d="M1075.75,208.8 L1172.625,208.8 Q1182.625,208.8,1186.661402065763,217.94917801572933 L1208.588597934237,267.6508219842707 Q1212.625,276.8,1222.625,276.8 L1253.15,276.8" stroke="#9C27B0" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-curacion" data-line-id="curacion" />
+<path d="M80.0,204.0 L190.875,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M190.875,204.0 L301.75,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M301.75,204.0 L412.625,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M412.625,204.0 L412.625,204.0 Q422.625,204.0,426.66140206576296,194.85082198427068 L448.58859793423704,145.14917801572932 Q452.625,136.0,462.625,136.0 L482.625,136.0" stroke="#4CAF50" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round" stroke-linejoin="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M412.625,204.0 L604.75,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M654.75,204.0 L743.125,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<path d="M604.75,204.0 L654.75,204.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" class="metro-line-ensamble" data-line-id="ensamble" />
+<g class="nf-metro-station-group" data-node-id="input_reads" data-node-cx="80.0" data-node-cy="204.0" data-node-r="6.0" data-node-groups="ensamble" data-node-region="stage3" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="74.0" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="input_reads" data-station-lines="ensamble" data-station-label="MT Reads" data-section-id="stage3" data-section-name="Stage 3: De Novo Assembly &amp; Topological Filter" />
+<g data-station-id="input_reads">
+<path d="M35.5,184.0 L58.0,184.0 L68.0,194.0 L68.0,221.5 Q68.0,224.0,65.5,224.0 L35.5,224.0 Q33.0,224.0,33.0,221.5 L33.0,186.5 Q33.0,184.0,35.5,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M58.0,184.0 L58.0,194.0 L68.0,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M58.0,184.0 L58.0,194.0 L68.0,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="33.0" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="50.5" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTQ</text>
+<text x="50.5" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">MT Q40</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="assemble" data-node-cx="190.9" data-node-cy="204.0" data-node-r="6.0" data-node-groups="ensamble" data-node-region="stage3" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="184.875" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="assemble" data-station-lines="ensamble" data-station-label="Autocycler / Hifiasm / Flye" data-section-id="stage3" data-section-name="Stage 3: De Novo Assembly &amp; Topological Filter" />
+</g>
+<g class="nf-metro-station-group" data-node-id="self_align" data-node-cx="301.8" data-node-cy="204.0" data-node-r="6.0" data-node-groups="ensamble" data-node-region="stage3" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="295.75" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="self_align" data-station-lines="ensamble" data-station-label="Minimap2 Self &amp; DIAMOND" data-section-id="stage3" data-section-name="Stage 3: De Novo Assembly &amp; Topological Filter" />
+</g>
+<g class="nf-metro-station-group" data-node-id="topology_out" data-node-cx="412.6" data-node-cy="204.0" data-node-r="6.0" data-node-groups="ensamble" data-node-region="stage3" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="406.625" y="198.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="topology_out" data-station-lines="ensamble" data-station-label="FILTER_ASSEMBLY Uni/Multi" data-section-id="stage3" data-section-name="Stage 3: De Novo Assembly &amp; Topological Filter" />
+<g data-station-id="topology_out">
+<path d="M427.125,184.0 L449.625,184.0 L459.625,194.0 L459.625,221.5 Q459.625,224.0,457.125,224.0 L427.125,224.0 Q424.625,224.0,424.625,221.5 L424.625,186.5 Q424.625,184.0,427.125,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M449.625,184.0 L449.625,194.0 L459.625,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M449.625,184.0 L449.625,194.0 L459.625,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="424.625" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="442.125" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">JSON</text>
+<text x="442.125" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Topology</text>
+<path d="M474.025,184.0 L496.525,184.0 L506.525,194.0 L506.525,221.5 Q506.525,224.0,504.025,224.0 L474.025,224.0 Q471.525,224.0,471.525,221.5 L471.525,186.5 Q471.525,184.0,474.025,184.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M496.525,184.0 L496.525,194.0 L506.525,194.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M496.525,184.0 L496.525,194.0 L506.525,194.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="471.525" y="202.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="489.025" y="210.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTA</text>
+<text x="489.025" y="228.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Topology</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="bandage_out" data-node-cx="482.6" data-node-cy="136.0" data-node-r="6.0" data-node-groups="ensamble" data-node-region="stage3" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="476.625" y="130.0" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="bandage_out" data-station-lines="ensamble" data-station-label="Bandage &amp; Circularize" data-section-id="stage3" data-section-name="Stage 3: De Novo Assembly &amp; Topological Filter" />
+<g data-station-id="bandage_out">
+<path d="M497.125,116.0 L519.625,116.0 L529.625,126.0 L529.625,153.5 Q529.625,156.0,527.125,156.0 L497.125,156.0 Q494.625,156.0,494.625,153.5 L494.625,118.5 Q494.625,116.0,497.125,116.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M519.625,116.0 L519.625,126.0 L529.625,126.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M519.625,116.0 L519.625,126.0 L529.625,126.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="494.625" y="134.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="512.125" y="142.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GFA</text>
+<text x="512.125" y="160.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Bandage</text>
+<path d="M538.6625,116.0 L561.1625,116.0 L571.1625,126.0 L571.1625,153.5 Q571.1625,156.0,568.6625,156.0 L538.6625,156.0 Q536.1625,156.0,536.1625,153.5 L536.1625,118.5 Q536.1625,116.0,538.6625,116.0 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M561.1625,116.0 L561.1625,126.0 L571.1625,126.0 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M561.1625,116.0 L561.1625,126.0 L571.1625,126.0" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="536.1625" y="134.4" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="553.6625" y="142.0" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TXT</text>
+<text x="553.6625" y="160.0" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Bandage</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="medaka_polish" data-node-cx="743.1" data-node-cy="206.4" data-node-r="6.0" data-node-groups="curacion,ensamble" data-node-region="stage4" data-node-w="12.0" data-node-h="16.8" data-node-rx="6.0">
+<rect x="737.125" y="198.0" width="12.0" height="16.8" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="medaka_polish" data-station-lines="curacion,ensamble" data-station-label="Medaka HAC-&gt;SUP" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+</g>
+<g class="nf-metro-station-group" data-node-id="prelim_annot" data-node-cx="854.0" data-node-cy="208.8" data-node-r="6.0" data-node-groups="curacion" data-node-region="stage4" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="848.0" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="prelim_annot" data-station-lines="curacion" data-station-label="MITOS2 / MitoFinder" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+</g>
+<g class="nf-metro-station-group" data-node-id="map_draft" data-node-cx="964.9" data-node-cy="208.8" data-node-r="6.0" data-node-groups="curacion" data-node-region="stage4" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="958.875" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="map_draft" data-station-lines="curacion" data-station-label="MAP_DRAFT &amp; BAM" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+</g>
+<g class="nf-metro-station-group" data-node-id="homopolymer" data-node-cx="1075.8" data-node-cy="208.8" data-node-r="6.0" data-node-groups="curacion" data-node-region="stage4" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1069.75" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="homopolymer" data-station-lines="curacion" data-station-label="CORRECT_HOMOPOLYMER" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+</g>
+<g class="nf-metro-station-group" data-node-id="curation_table" data-node-cx="1253.2" data-node-cy="208.8" data-node-r="6.0" data-node-groups="curacion" data-node-region="stage4" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1247.15" y="202.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="curation_table" data-station-lines="curacion" data-station-label="Indels &amp; VCFv4.2" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+<g data-station-id="curation_table">
+<path d="M1267.65,188.8 L1290.15,188.8 L1300.15,198.8 L1300.15,226.3 Q1300.15,228.8,1297.65,228.8 L1267.65,228.8 Q1265.15,228.8,1265.15,226.3 L1265.15,191.3 Q1265.15,188.8,1267.65,188.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1290.15,188.8 L1290.15,198.8 L1300.15,198.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1290.15,188.8 L1290.15,198.8 L1300.15,198.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1265.15" y="207.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1282.65" y="214.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">TSV</text>
+<text x="1282.65" y="232.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">BAM Indels</text>
+<path d="M1325.275,188.8 L1347.775,188.8 L1357.775,198.8 L1357.775,226.3 Q1357.775,228.8,1355.275,228.8 L1325.275,228.8 Q1322.775,228.8,1322.775,226.3 L1322.775,191.3 Q1322.775,188.8,1325.275,188.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1347.775,188.8 L1347.775,198.8 L1357.775,198.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1347.775,188.8 L1347.775,198.8 L1357.775,198.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1322.775" y="207.20000000000002" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1340.275" y="214.8" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">VCF</text>
+<text x="1340.275" y="232.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">BAM Indels</text>
+</g>
+</g>
+<g class="nf-metro-station-group" data-node-id="curated_annot" data-node-cx="1253.2" data-node-cy="276.8" data-node-r="6.0" data-node-groups="curacion" data-node-region="stage4" data-node-w="12.0" data-node-h="12.0" data-node-rx="6.0">
+<rect x="1247.15" y="270.8" width="12.0" height="12.0" rx="6.0" ry="6.0" fill="#ffffff" stroke="#333333" stroke-width="1.7999999999999998" class="nf-metro-station" data-station-id="curated_annot" data-station-lines="curacion" data-station-label="Re-annotation count&gt;0" data-section-id="stage4" data-section-name="Stage 4: Polishing, Prelim Annotation &amp; BAM Curation" />
+<g data-station-id="curated_annot">
+<path d="M1267.65,256.8 L1290.15,256.8 L1300.15,266.8 L1300.15,294.3 Q1300.15,296.8,1297.65,296.8 L1267.65,296.8 Q1265.15,296.8,1265.15,294.3 L1265.15,259.3 Q1265.15,256.8,1267.65,256.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1290.15,256.8 L1290.15,266.8 L1300.15,266.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1290.15,256.8 L1290.15,266.8 L1300.15,266.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1265.15" y="275.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1282.65" y="282.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">FASTA</text>
+<text x="1282.65" y="300.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Curated</text>
+<path d="M1309.1875,256.8 L1331.6875,256.8 L1341.6875,266.8 L1341.6875,294.3 Q1341.6875,296.8,1339.1875,296.8 L1309.1875,296.8 Q1306.6875,296.8,1306.6875,294.3 L1306.6875,259.3 Q1306.6875,256.8,1309.1875,256.8 Z" fill="#ffffff" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" />
+<path d="M1331.6875,256.8 L1331.6875,266.8 L1341.6875,266.8 Z" fill="#333333" opacity="0.15" stroke="none" />
+<path d="M1331.6875,256.8 L1331.6875,266.8 L1341.6875,266.8" fill="none" stroke="#333333" stroke-width="0.8999999999999999" />
+<rect x="1306.6875" y="275.20000000000005" width="35.0" height="15.2" fill="#222222" stroke="none" />
+<text x="1324.1875" y="282.80000000000007" font-size="9.375" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dy="0.3em">GFF3</text>
+<text x="1324.1875" y="300.8" font-size="9.75" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" class="nf-metro-station-label">Curated</text>
+</g>
+</g>
+<text x="743.125" y="219.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Medaka HAC-&gt;SUP</text>
+<text x="743.125" y="219.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="medaka_polish" class="nf-metro-station-label">Medaka HAC-&gt;SUP</text>
+<text x="190.875" y="190.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">Autocycler / Hifiasm / Flye</text>
+<text x="190.875" y="190.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="assemble" class="nf-metro-station-label">Autocycler / Hifiasm / Flye</text>
+<text x="854.0" y="194.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">MITOS2 / MitoFinder</text>
+<text x="854.0" y="194.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="prelim_annot" class="nf-metro-station-label">MITOS2 / MitoFinder</text>
+<text x="289.15" y="215.0" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">Minimap2 Self &amp; DIAMOND</text>
+<text x="289.15" y="215.0" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="self_align" class="nf-metro-station-label">Minimap2 Self &amp; DIAMOND</text>
+<text x="964.875" y="219.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="hanging">MAP_DRAFT &amp; BAM</text>
+<text x="964.875" y="219.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="hanging" data-station-id="map_draft" class="nf-metro-station-label">MAP_DRAFT &amp; BAM</text>
+<text x="1075.75" y="194.8" font-size="16.25" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="3.75" stroke-linejoin="round" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" aria-hidden="true" class="nf-metro-label-halo" text-anchor="middle" dominant-baseline="auto">CORRECT_HOMOPOLYMER</text>
+<text x="1075.75" y="194.8" font-size="16.25" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle" dominant-baseline="auto" data-station-id="homopolymer" class="nf-metro-station-label">CORRECT_HOMOPOLYMER</text>
+<rect x="15.0" y="352.0" width="473.875" height="72.0" rx="6" ry="6" fill="rgba(0, 0, 0, 0.3)" class="nf-metro-legend-bg" />
+<path d="M27.0,376.0 L51.0,376.0" stroke="#4CAF50" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="63.0" y="376.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">De Novo Assembly &amp; Topological Filter</text>
+<path d="M27.0,400.0 L51.0,400.0" stroke="#9C27B0" stroke-width="3.5999999999999996" stroke-linecap="round" />
+<text x="63.0" y="400.0" font-size="17.5" fill="#e0e0e0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" dy="0.3em" class="nf-metro-legend-text">Polishing, Prelim Annotation &amp; BAM Curation</text>
+<text x="1405.0" y="440.0" font-size="8" fill="rgba(150, 150, 150, 0.6)" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">created with nf-metro v2.1.0</text>
+</svg>
