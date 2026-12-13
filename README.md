@@ -3,8 +3,9 @@
 [![Nextflow](https://img.shields.io/badge/nextflow%20DSL2-%E2%89%A524.04.0-23aa62.svg)](https://www.nextflow.io/)
 [![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](nextflow.config)
 [![Containers](https://img.shields.io/badge/containers-Singularity%20%7C%20Apptainer%20%7C%20Docker-orange.svg)](bin/download_sifs.sh)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25141159.svg)](https://doi.org/10.5281/zenodo.25141159)
 
-> **Idioma / Language**: [Español](#español) · [English](#english) · **Flujo técnico detallado**: [WORKFLOW.md](WORKFLOW.md) · **Guía de desarrollo y tests**: [DEVELOPMENT_AND_TESTS.md](DEVELOPMENT_AND_TESTS.md)
+> **Idioma / Language**: [Español](#español) · [English](#english) · **Flujo técnico**: [WORKFLOW.md](WORKFLOW.md) · **Bases de datos (`Metazoa_RefSeq235` + DIAMOND)**: [docs/MITOS2_REFSEQ235_DB.md](docs/MITOS2_REFSEQ235_DB.md) · **Desarrollo y tests**: [DEVELOPMENT_AND_TESTS.md](DEVELOPMENT_AND_TESTS.md)
 
 ---
 
@@ -93,21 +94,19 @@ flowchart LR
 - **Motor de contenedores**: **Singularity / Apptainer** (por defecto) o **Docker** (`-profile docker`).
 - **Java**: OpenJDK 17+ (requerido por Nextflow 24.04+).
 
-#### Verificación y Descarga de Contenedores (18 imágenes SIF + MITOS2 `Metazoa_RefSeq235`)
+#### Verificación y Descarga de Contenedores y Bases de Datos (18 SIFs + Zenodo `Metazoa_RefSeq235` & DIAMOND v2.1.25)
+
+> Las bases de referencia (`Metazoa_RefSeq235` de MITOS2 y las bases DIAMOND por clado compiladas con **DIAMOND `v2.1.25`**) están alojadas en Zenodo ([`10.5281/zenodo.25141159`](https://doi.org/10.5281/zenodo.25141159)). Consulta el procedimiento completo de construcción en [docs/MITOS2_REFSEQ235_DB.md](docs/MITOS2_REFSEQ235_DB.md).
 
 ```bash
 # Verificar qué contenedores SIF o bases faltan
 bash bin/download_sifs.sh --check
 
-# Descargar automáticamente los 18 contenedores SIF y Metazoa_RefSeq235
+# Descargar automáticamente los 18 SIFs, Metazoa_RefSeq235 y las bases DIAMOND desde Zenodo (con verificación SHA-256)
 bash bin/download_sifs.sh
 
 # Preparar tabla de muestras a partir de la plantilla pública
 cp config/samples.example.tsv config/samples.tsv
-
-# Compilar las bases proteicas DIAMOND (.dmnd) por clado desde NCBI RefSeq
-singularity exec -B . resources/singularity/mitos.sif \
-    python3 bin/build_clade_protein_databases.py --outdir resources/databases
 ```
 
 | Contenedor SIF | Herramienta / Rol | Procesos que lo utilizan |
@@ -389,21 +388,19 @@ flowchart LR
 - **Container Engine**: **Singularity / Apptainer** (default) or **Docker** (`-profile docker`).
 - **Java**: OpenJDK 17+.
 
-#### Container Verification & Download (18 SIF images + MITOS2 `Metazoa_RefSeq235`)
+#### Container & Reference Database Download (18 SIFs + Zenodo `Metazoa_RefSeq235` & DIAMOND v2.1.25)
+
+> Reference databases (`Metazoa_RefSeq235` for MITOS2 and clade-specific DIAMOND databases built with **DIAMOND `v2.1.25`**) are hosted on Zenodo ([`10.5281/zenodo.25141159`](https://doi.org/10.5281/zenodo.25141159)). Full construction details are documented in [docs/MITOS2_REFSEQ235_DB.md](docs/MITOS2_REFSEQ235_DB.md).
 
 ```bash
 # Check missing SIF containers or databases
 bash bin/download_sifs.sh --check
 
-# Automatically download all 18 SIF containers and Metazoa_RefSeq235
+# Automatically download all 18 SIF containers, Metazoa_RefSeq235, and clade DIAMOND DBs from Zenodo (SHA-256 verified)
 bash bin/download_sifs.sh
 
 # Create your sample sheet from the public template
 cp config/samples.example.tsv config/samples.tsv
-
-# Build clade-specific DIAMOND (.dmnd) protein databases from NCBI RefSeq
-singularity exec -B . resources/singularity/mitos.sif \
-    python3 bin/build_clade_protein_databases.py --outdir resources/databases
 ```
 
 | SIF Container | Tool / Role | Used By Processes |
