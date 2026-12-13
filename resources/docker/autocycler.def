@@ -1,0 +1,15 @@
+Bootstrap: docker
+From: mambaorg/micromamba:latest
+
+%environment
+    export PATH=/opt/conda/envs/autocycler/bin:$PATH
+    export LC_ALL=C
+
+%post
+    export PATH=/bin:/usr/bin:$PATH
+    /bin/micromamba create -y -n autocycler -c conda-forge -c bioconda python=3.11 curl git
+    for tool in autocycler=0.8.1 flye=2.9.7 raven-assembler miniasm minipolish minimap2 racon necat wtdbg hifiasm myloasm canu; do
+        echo "=== Installing $tool ==="
+        /bin/micromamba install -y -n autocycler -c conda-forge -c bioconda "$tool" || exit 1
+    done
+    /bin/micromamba clean --all -y

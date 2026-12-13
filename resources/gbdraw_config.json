@@ -1,0 +1,182 @@
+{
+  "form": {
+    "prefix": "",
+    "species": "<i>Dioctophyme renale</i>",
+    "strain": "",
+    "plot_title": "",
+    "track_type": "middle",
+    "linear_track_layout": "middle",
+    "legend": "bottom",
+    "scale_style": "bar",
+    "linear_ruler_on_axis": false,
+    "labels_mode": "out",
+    "show_labels_linear": "none",
+    "multi_record_canvas": true,
+    "separate_strands": false,
+    "suppress_gc": false,
+    "suppress_skew": false,
+    "align_center": false,
+    "show_gc": false,
+    "show_skew": false,
+    "show_depth": true,
+    "normalize_length": false
+  },
+  "adv": {
+    "features": [
+      "CDS",
+      "rRNA",
+      "tRNA",
+      "tmRNA",
+      "ncRNA",
+      "repeat_region"
+    ],
+    "feature_shapes": {
+      "CDS": "arrow",
+      "rRNA": "arrow",
+      "tRNA": "arrow",
+      "tmRNA": "arrow",
+      "ncRNA": "arrow",
+      "misc_RNA": "arrow"
+    },
+    "window_size": "",
+    "step_size": null,
+    "nt": "GC",
+    "def_font_size": 36,
+    "label_font_size": 32,
+    "circular_label_spacing": null,
+    "linear_label_spacing": null,
+    "label_placement": "auto",
+    "label_rotation": null,
+    "block_stroke_width": null,
+    "block_stroke_color": null,
+    "line_stroke_width": null,
+    "line_stroke_color": null,
+    "axis_stroke_width": null,
+    "axis_stroke_color": null,
+    "legend_box_size": 60,
+    "legend_font_size": 50,
+    "resolve_overlaps": true,
+    "feature_height": null,
+    "track_axis_gap": null,
+    "linear_show_replicon": false,
+    "linear_show_accession": true,
+    "linear_show_length": true,
+    "gc_height": null,
+    "depth_height": null,
+    "depth_color": "#4A90E2",
+    "depth_window_size": null,
+    "depth_step_size": null,
+    "depth_share_axis": false,
+    "depth_min": null,
+    "depth_max": null,
+    "depth_normalize": true,
+    "depth_show_axis": true,
+    "depth_show_ticks": true,
+    "depth_tick_interval": null,
+    "depth_small_tick_interval": null,
+    "depth_tick_font_size": 20,
+    "comparison_height": null,
+    "min_bitscore": 50,
+    "evalue": "1e-2",
+    "identity": 0,
+    "alignment_length": 0,
+    "scale_interval": null,
+    "scale_font_size": null,
+    "scale_stroke_width": null,
+    "scale_stroke_color": null,
+    "ruler_label_color": null,
+    "multi_record_size_mode": "linear",
+    "multi_record_min_radius_ratio": 0.55,
+    "multi_record_column_gap_ratio": 0.35,
+    "multi_record_row_gap_ratio": 0.15,
+    "multi_record_positions": [
+      {
+        "selector": "#1",
+        "row": 1
+      },
+      {
+        "selector": "#2",
+        "row": 1
+      },
+      {
+        "selector": "#3",
+        "row": 1
+      },
+      {
+        "selector": "#4",
+        "row": 1
+      },
+      {
+        "selector": "#5",
+        "row": 2
+      },
+      {
+        "selector": "#6",
+        "row": 2
+      },
+      {
+        "selector": "#7",
+        "row": 2
+      },
+      {
+        "selector": "#8",
+        "row": 2
+      },
+      {
+        "selector": "#9",
+        "row": 3
+      },
+      {
+        "selector": "#10",
+        "row": 3
+      },
+      {
+        "selector": "#11",
+        "row": 3
+      }
+    ],
+    "tick_label_font_size": 20,
+    "plot_title_position": "none",
+    "plot_title_font_size": 36,
+    "keep_full_definition_with_plot_title": true,
+    "feature_width_circular": null,
+    "depth_width_circular": null,
+    "gc_content_width_circular": null,
+    "gc_content_radius_circular": null,
+    "gc_skew_width_circular": null,
+    "gc_skew_radius_circular": null,
+    "outer_label_x_offset": null,
+    "outer_label_y_offset": null,
+    "inner_label_x_offset": null,
+    "inner_label_y_offset": null
+  },
+  "losat": {
+    "outfmt": "6",
+    "blastn": {
+      "task": "megablast"
+    }
+  },
+  "colors": {
+    "CDS": "#ff4500",
+    "rRNA": "#00ced1",
+    "tRNA": "#ffd700",
+    "tmRNA": "#e6bae6",
+    "repeat_region": "#4682b4",
+    "misc_feature": "#32cd32",
+    "default": "#fa8072",
+    "skew_high": "#ba55d3",
+    "skew_low": "#ff69b4",
+    "gc_content": "#0000ff",
+    "pairwise_match": "#3cb371",
+    "pairwise_match_min": "#FFE7E7",
+    "pairwise_match_max": "#FF7272"
+  },
+  "palette": "psyche",
+  "paletteInstantPreviewEnabled": false,
+  "rules": [],
+  "filterMode": "None",
+  "whitelist": [],
+  "blacklistText": "hypothetical, uncharacterized, putative, unknown",
+  "blastSource": "upload",
+  "losatProgram": "blastn"
+}

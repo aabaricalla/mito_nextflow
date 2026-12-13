@@ -1,0 +1,10 @@
+#!/bin/bash
+# Nextflow task monitoring ps shim for minimal containers
+# Supports: ps -e -o pid= -o ppid=
+for p in /proc/[0-9]*; do
+    pid=${p#/proc/}
+    if [ -f "$p/stat" ]; then
+        read -r _ _ _ ppid _ < "$p/stat" 2>/dev/null || continue
+        echo "$pid $ppid"
+    fi
+done

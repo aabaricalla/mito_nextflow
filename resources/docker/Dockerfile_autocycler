@@ -1,0 +1,19 @@
+# =============================================================================
+# Dockerfile para Autocycler 0.8.1 con suite de ensambladores actualizada
+# Ensambladores soportados: flye 2.9.7, raven, miniasm, myloasm, necat, redbean(wtdbg2), hifiasm, canu
+# Imagen base: mambaorg/micromamba:latest
+# =============================================================================
+
+FROM mambaorg/micromamba:latest
+
+# Crear entorno "autocycler" con autocycler 0.8.1 y ensambladores actualizados
+RUN micromamba create -y -n autocycler -c conda-forge -c bioconda python=3.11 curl git && \
+    for tool in autocycler=0.8.1 flye=2.9.7 raven-assembler miniasm minipolish minimap2 racon necat wtdbg hifiasm myloasm canu; do \
+        micromamba install -y -n autocycler -c conda-forge -c bioconda "$tool"; \
+    done && \
+    micromamba clean --all -y
+
+# Configurar PATH para que el entorno autocycler esté activo por defecto
+ENV PATH=/opt/conda/envs/autocycler/bin:$PATH
+
+CMD ["autocycler", "--help"]

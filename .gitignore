@@ -1,0 +1,78 @@
+# Nextflow runtime artifacts
+.nextflow/
+.nextflow.log*
+work/
+results/
+tmp/
+
+# Containers and large reference caches
+resources/singularity/
+resources/mitos_db/
+resources/databases/.ncbi_cache/
+resources/databases/*.dmnd
+resources/databases/clado_1_pcgs.faa
+resources/databases/clado_3_pcgs.faa
+resources/databases/clado_4_pcgs.faa
+resources/databases/clado_5_pcgs.faa
+resources/databases/nematoda_all_clades_pcgs.faa
+resources/*.dmnd
+config/*.dmnd
+references/
+
+# Generated interactive HTML & animated SVG caches (rebuild via bin/render_metro_map.sh)
+docs/images/*_interactive.html
+docs/images/*_animated.svg
+
+# Local experiments, scratch, benchmarks & HPC batch outputs
+test_nc001328/
+nb_2x/
+benchmark_results_pacbio/
+benchmark_autocycler_results/
+scratch_mitos_no_atp8/
+scratch_mitos_test/
+logs_farm22/
+batches_farm22/
+reporte_longreads_nematodos/
+run_marine_cladec_experiments.sh
+samples_mito_nextflow.tsv
+nematoda_longreads_metadata.tsv
+.nematoda_longreads_metadata.tsv.state.json
+config/samples.tsv
+config/samples_*.tsv
+config/config.yaml
+
+# Ad-hoc local run scripts & caches
+bin/run_autocycler_test_nudora_60.sh
+bin/run_steps_18_to_25.sh
+bin/run_steps_19_to_25_cladoC.sh
+bin/update_litoditis_annotation_downstream.sh
+scripts/taxonomy_cache.json
+tests/*
+!tests/test_core_pipeline_scripts.py
+
+# Conference media, posters, decks, binary exports & historical reports
+*.mp4
+*.pptx
+*.docx
+*.pdf
+GI26*
+poster_mito_nextflow_*
+presentacion_mito_nextflow.*
+poster-comparison.*
+gaant_mitonf
+walkthrough.md
+walkthrough.html
+COMPARATIVE_MITOHIFI.*
+mitos_parameter_tests.*
+2026-11-15_DRIFT_REPORT.md
+README.html
+WORKFLOW.html
+scripts/README.html
+docs/images/*.png
+scripts/poster_assets/*.png
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

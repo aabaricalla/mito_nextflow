@@ -1,0 +1,27 @@
+# =============================================================================
+# config/slurm_profile/config.yaml
+# Perfil Snakemake para ejecución en clúster SLURM (opcional)
+# =============================================================================
+# Uso: snakemake --profile config/slurm_profile
+#
+# Requiere: snakemake-executor-plugin-slurm
+#   pip install snakemake-executor-plugin-slurm
+# =============================================================================
+
+executor: slurm
+
+# Recursos por defecto para jobs SLURM
+default-resources:
+  slurm_partition: "short"
+  mem_mb: 32000
+  runtime: 120         # minutos
+
+# Reintentos automáticos en caso de fallo de nodo
+retries: 2
+
+# Jobs simultáneos máximos en el clúster
+jobs: 50
+
+# Singularity: montar el directorio actual automáticamente
+use-singularity: true
+singularity-args: "--bind $PWD --bind /tmp"
