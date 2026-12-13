@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-12T21:50:55.641110</dc:date>
+    <dc:date>2026-12-13T01:02:24.402079</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 27.675871 121.248 27.675871 132.336
 L 27.675871 351.72 
 Q 27.675871 362.808 37.560774 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_3">
     <path d="M 216.195097 362.808 
@@ -53,7 +53,7 @@ Q 206.310194 121.248 206.310194 132.336
 L 206.310194 351.72 
 Q 206.310194 362.808 216.195097 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_4">
     <path d="M 394.829419 362.808 
@@ -66,7 +66,7 @@ Q 384.944516 121.248 384.944516 132.336
 L 384.944516 351.72 
 Q 384.944516 362.808 394.829419 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_5">
     <path d="M 573.463742 362.808 
@@ -79,7 +79,7 @@ Q 563.578839 121.248 563.578839 132.336
 L 563.578839 351.72 
 Q 563.578839 362.808 573.463742 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_6">
     <path d="M 752.098065 362.808 
@@ -92,7 +92,7 @@ Q 742.213161 121.248 742.213161 132.336
 L 742.213161 351.72 
 Q 742.213161 362.808 752.098065 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_7">
     <path d="M 930.732387 362.808 
@@ -105,7 +105,7 @@ Q 920.847484 121.248 920.847484 132.336
 L 920.847484 351.72 
 Q 920.847484 362.808 930.732387 362.808 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e2e8f0"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e2e8f0"/>
    </g>
    <g id="patch_8">
     <path d="M 34.736516 359.64 
@@ -118,7 +118,7 @@ Q 24.851613 118.08 24.851613 129.168
 L 24.851613 348.552 
 Q 24.851613 359.64 34.736516 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #2196f3; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #2196f3; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 213.370839 359.64 
@@ -131,7 +131,7 @@ Q 203.485935 118.08 203.485935 129.168
 L 203.485935 348.552 
 Q 203.485935 359.64 213.370839 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #ff9800; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #ff9800; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 392.005161 359.64 
@@ -144,7 +144,7 @@ Q 382.120258 118.08 382.120258 129.168
 L 382.120258 348.552 
 Q 382.120258 359.64 392.005161 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #4caf50; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #4caf50; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 570.639484 359.64 
@@ -157,7 +157,7 @@ Q 560.754581 118.08 560.754581 129.168
 L 560.754581 348.552 
 Q 560.754581 359.64 570.639484 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #9c27b0; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #9c27b0; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 749.273806 359.64 
@@ -170,7 +170,7 @@ Q 739.388903 118.08 739.388903 129.168
 L 739.388903 348.552 
 Q 739.388903 359.64 749.273806 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #e91e63; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #e91e63; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 927.908129 359.64 
@@ -183,7 +183,7 @@ Q 918.023226 118.08 918.023226 129.168
 L 918.023226 348.552 
 Q 918.023226 359.64 927.908129 359.64 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #f8fafc; stroke: #00bcd4; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #f8fafc; stroke: #00bcd4; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="fill: #0f223d; font: 700 15.5px 'sans-serif'; text-anchor: middle" x="554.4" y="44.525484" transform="rotate(-0, 554.4, 44.525484)">mito_nextflow v1.1.0 Modular Pipeline Architecture (Nextflow DSL2)</text>
@@ -202,7 +202,7 @@ Q 24.851613 118.08 24.851613 129.168
 L 24.851613 167.184 
 Q 24.851613 178.272 34.736516 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #2196f3; stroke: #2196f3; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #2196f3; stroke: #2196f3; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 213.370839 178.272 
@@ -215,7 +215,7 @@ Q 203.485935 118.08 203.485935 129.168
 L 203.485935 167.184 
 Q 203.485935 178.272 213.370839 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #ff9800; stroke: #ff9800; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #ff9800; stroke: #ff9800; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 392.005161 178.272 
@@ -228,7 +228,7 @@ Q 382.120258 118.08 382.120258 129.168
 L 382.120258 167.184 
 Q 382.120258 178.272 392.005161 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #4caf50; stroke: #4caf50; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #4caf50; stroke: #4caf50; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 570.639484 178.272 
@@ -241,7 +241,7 @@ Q 560.754581 118.08 560.754581 129.168
 L 560.754581 167.184 
 Q 560.754581 178.272 570.639484 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #9c27b0; stroke: #9c27b0; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #9c27b0; stroke: #9c27b0; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
     <path d="M 749.273806 178.272 
@@ -254,7 +254,7 @@ Q 739.388903 118.08 739.388903 129.168
 L 739.388903 167.184 
 Q 739.388903 178.272 749.273806 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #e91e63; stroke: #e91e63; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #e91e63; stroke: #e91e63; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
     <path d="M 927.908129 178.272 
@@ -267,7 +267,7 @@ Q 918.023226 118.08 918.023226 129.168
 L 918.023226 167.184 
 Q 918.023226 178.272 927.908129 178.272 
 z
-" clip-path="url(#p02c5df5239)" style="fill: #00bcd4; stroke: #00bcd4; stroke-linejoin: miter"/>
+" clip-path="url(#pc9183ceb0a)" style="fill: #00bcd4; stroke: #00bcd4; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <text style="fill: #ffffff; font: 700 9.2px 'sans-serif'; text-anchor: middle" x="107.814194" y="150.678687" transform="rotate(-0, 107.814194, 150.678687)">1. Preflight &amp; QC</text>
@@ -291,8 +291,8 @@ z
     <text style="fill: #ffffff; font: 700 9.2px 'sans-serif'; text-anchor: middle" x="465.082839" y="150.678687" transform="rotate(-0, 465.082839, 150.678687)">3. Assembly &amp; Filter</text>
    </g>
    <g id="text_8">
-    <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(402.573472 249.439726)">Autocycler (4 suites, no NECAT)</text>
-    <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(415.274573 259.606607)">Hifiasm (-l 0) / Flye (N90)</text>
+    <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(411.1388 249.439726)">Autocycler (12 assemblers;</text>
+    <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(414.9308 259.606607)">4 tuned read-type suites)</text>
     <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(395.617768 269.773487)">Minimap2 Self + DIAMOND Contigs</text>
     <text style="fill: #1e293b; font: 7.9px 'sans-serif'" transform="translate(397.687815 279.940367)">FILTER_ASSEMBLY + Bandage GFA</text>
    </g>
@@ -381,7 +381,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p02c5df5239">
+  <clipPath id="pc9183ceb0a">
    <rect x="7.2" y="7.2" width="1094.4" height="396"/>
   </clipPath>
  </defs>
